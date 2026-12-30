@@ -3,15 +3,13 @@
 <head>
     <meta charset='UTF-8'/>
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'/>
-    <title>Timi Baby Versi 2.1.6</title>
-    <!-- PWA / GitHub Pages Support -->
-    <link rel="manifest" href="./manifest.json" />
+    <title>Timi Baby Versi 2.1.7</title>
+    <!-- PWA Metadata -->
     <meta name="theme-color" content="#0270c1" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Timi Baby" />
-    <link rel="apple-touch-icon" href="./icon-192.png" />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +19,7 @@
     <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
 
     <script>
-tailwind.config = {
+        tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
@@ -43,7 +41,7 @@ tailwind.config = {
                 }
             }
         };
-</script>
+    </script>
 
     <style>
         body {
@@ -85,15 +83,15 @@ tailwind.config = {
         }
     </style>
 </head>
-<body class='min-h-screen flex flex-col items-center pb-24'>
+<body class='min-h-screen flex flex-col items-center pb-24 md:pb-28'>
 
-<div class='w-full max-w-md min-h-screen flex flex-col bg-[#f8fafc] relative'>
+<div class='w-full max-w-md md:max-w-none min-h-screen flex flex-col bg-[#f8fafc] relative'>
     <!-- Header Sticky -->
-    <header class='sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 py-3.5 no-print'>
+    <header class='sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 md:px-6 py-3.5 md:py-4 no-print'>
         <div class='flex items-center justify-between gap-2'>
             <div class='flex items-center gap-3 min-w-0'>
-                <div class='w-10 h-10 rounded-2xl bg-sky-600 flex items-center justify-center text-white shrink-0'>
-                    <svg class='w-5 h-5' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+                <div class='w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-sky-600 flex items-center justify-center text-white shrink-0'>
+                    <svg class='w-5 h-5 md:w-6 md:h-6' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
                         <path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/>
                         <path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/>
                         <path d='M7 13h4'/><path d='M7 17h3'/>
@@ -111,7 +109,7 @@ tailwind.config = {
     </header>
 
     <!-- Konten Utama -->
-    <main class='flex-1 px-4 pt-4 space-y-4'>
+    <main class='flex-1 px-4 md:px-6 pt-4 md:pt-5 space-y-4'>
         <!-- PANEL 0: HOME -->
         <div class='space-y-3.5' id='tbHomeTabPanel'>
             <!-- Hero Card -->
@@ -494,7 +492,7 @@ tailwind.config = {
                                     <th class='px-3 py-2.5 text-center font-bold'>Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody class='divide-y divide-slate-100' id='tbMonthlyHistoryList'/>
+                            <tbody class='divide-y divide-slate-100' id='tbMonthlyHistoryList'></tbody>
                         </table>
                     </div>
                     <div class='hidden py-8 text-center' id='tbMonthlyHistoryEmptyState'>
@@ -687,25 +685,25 @@ tailwind.config = {
     </main>
 
     <!-- Navigasi Bawah Permanen (5 Menu) -->
-    <nav aria-label='Menu Utama' class='fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 grid grid-cols-5 gap-1 p-1.5 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-[0_-6px_20px_-6px_rgba(15,23,42,0.08)] no-print' id='tbMainTabNav'>
-        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-slate-100/80 text-violet-600' id='tbTabHomeBtn' type='button'>
-            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>
+    <nav aria-label='Menu Utama' class='fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-none z-40 grid grid-cols-5 gap-1 p-1.5 md:py-2.5 md:px-4 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-[0_-6px_20px_-6px_rgba(15,23,42,0.08)] no-print' id='tbMainTabNav'>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-slate-100/80 text-violet-600' id='tbTabHomeBtn' type='button'>
+            <svg class='w-4 h-4 md:w-6 md:h-6 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>
             <span class='truncate'>Home</span>
         </button>
-        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabMilkBtn' type='button'>
-            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/><path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/></svg>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabMilkBtn' type='button'>
+            <svg class='w-4 h-4 md:w-6 md:h-6 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/><path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/></svg>
             <span class='truncate'>Minum</span>
         </button>
-        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabDiaperBtn' type='button'>
-            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 6h18v4a9 9 0 0 1-9 9 9 9 0 0 1-9-9V6Z'/><path d='M3 10h4a3 3 0 0 1 3 3v5.7'/><path d='M21 10h-4a3 3 0 0 0-3 3v5.7'/></svg>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabDiaperBtn' type='button'>
+            <svg class='w-4 h-4 md:w-6 md:h-6 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 6h18v4a9 9 0 0 1-9 9 9 9 0 0 1-9-9V6Z'/><path d='M3 10h4a3 3 0 0 1 3 3v5.7'/><path d='M21 10h-4a3 3 0 0 0-3 3v5.7'/></svg>
             <span class='truncate'>Popok</span>
         </button>
-        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabHistoryBtn' type='button'>
-            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><line x1='18' x2='18' y1='20' y2='10'/><line x1='12' x2='12' y1='20' y2='4'/><line x1='6' x2='6' y1='20' y2='14'/></svg>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabHistoryBtn' type='button'>
+            <svg class='w-4 h-4 md:w-6 md:h-6 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><line x1='18' x2='18' y1='20' y2='10'/><line x1='12' x2='12' y1='20' y2='4'/><line x1='6' x2='6' y1='20' y2='14'/></svg>
             <span class='truncate'>Grafik</span>
         </button>
-        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabSettingBtn' type='button'>
-            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabSettingBtn' type='button'>
+            <svg class='w-4 h-4 md:w-6 md:h-6 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>
             <span class='truncate'>Setting</span>
         </button>
     </nav>
@@ -794,7 +792,7 @@ tailwind.config = {
 <div class='hidden p-8 text-slate-800' id='tbPrintReportArea'></div>
 
     <!-- Toast Notifikasi (Sejajar & di dalam frame aplikasi) -->
-    <div class='fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-50 pointer-events-none hidden no-print flex justify-center' id='tbToastContainer'>
+    <div class='fixed bottom-20 md:bottom-24 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-none px-4 z-50 pointer-events-none hidden no-print flex justify-center' id='tbToastContainer'>
         <div class='bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg text-center max-w-xs w-fit break-words' id='tbToastMessage'>Berhasil disimpan</div>
     </div>
 
@@ -1356,8 +1354,8 @@ tailwind.config = {
         await pushToSheets(silent);
     }
 
-    const NAV_OFF_CLS = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60';
-    const NAV_ON_BASE = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-slate-100/80 ';
+    const NAV_OFF_CLS = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60';
+    const NAV_ON_BASE = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] md:text-xs font-bold transition focus:outline-none outline-none bg-slate-100/80 ';
 
     function switchTab(tab) {
         activeTab = tab;
@@ -2592,15 +2590,6 @@ tailwind.config = {
     } else setSyncBadge('offline', 'Lokal');
     autoSyncTimer = setInterval(runAutoSyncTick, 25000);
 })();
-</script>
-
-
-<script>
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-}
 </script>
 </body>
 </html>
