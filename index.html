@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset='UTF-8'/>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'/>
+    <title>Timi Baby Versi 2.1.6</title>
+    <!-- PWA / GitHub Pages Support -->
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#0270c1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Timi Baby" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href='https://fonts.googleapis.com' rel='preconnect'/>
+    <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+    <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+
+    <script>
+tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        baby: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc7fb',
+                            400: '#36aaf5',
+                            500: '#0c8ee3',
+                            600: '#0270c1',
+                            700: '#03599c',
+                        },
+                        cream: '#fdfbf7'
+                    }
+                }
+            }
+        };
+</script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes tbSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: tbSlideUp 0.25s ease-out forwards; }
+
+        @keyframes tbFadeInOut {
+            0% { opacity: 0; transform: translateY(14px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(14px); }
+        }
+        .tb-toast-anim { animation: tbFadeInOut 2.5s ease-in-out forwards; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #tbPrintReportArea, #tbPrintReportArea * { visibility: visible; }
+            #tbPrintReportArea {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                background: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class='min-h-screen flex flex-col items-center pb-24'>
+
+<div class='w-full max-w-md min-h-screen flex flex-col bg-[#f8fafc] relative'>
+    <!-- Header Sticky -->
+    <header class='sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70 px-4 py-3.5 no-print'>
+        <div class='flex items-center justify-between gap-2'>
+            <div class='flex items-center gap-3 min-w-0'>
+                <div class='w-10 h-10 rounded-2xl bg-sky-600 flex items-center justify-center text-white shrink-0'>
+                    <svg class='w-5 h-5' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+                        <path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/>
+                        <path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/>
+                        <path d='M7 13h4'/><path d='M7 17h3'/>
+                    </svg>
+                </div>
+                <div class='min-w-0 leading-tight'>
+                    <h1 class='text-base font-extrabold text-slate-800 truncate m-0'>Timi Baby</h1>
+                    <p class='text-xs font-semibold text-sky-700 truncate m-0' id='tbHeaderBabyName'>Nama Bayi Kamu</p>
+                </div>
+            </div>
+            <button class='text-[10px] font-bold px-2.5 py-1 rounded-full border bg-slate-50 text-slate-500 border-slate-200 transition shrink-0' id='tbSyncStatusBadge' title='Status Sinkronisasi Google Sheets' type='button'>
+                Lokal
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class='flex-1 px-4 pt-4 space-y-4'>
+        <!-- PANEL 0: HOME -->
+        <div class='space-y-3.5' id='tbHomeTabPanel'>
+            <!-- Hero Card -->
+            <section class='relative overflow-hidden bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-500 rounded-3xl p-5 text-white shadow-lg shadow-sky-500/20 text-center space-y-2'>
+                <div class='absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/10 pointer-events-none'></div>
+                <div class='absolute -bottom-10 -left-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none'></div>
+                <div class='relative z-10 space-y-1.5'>
+                    <span class='inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-semibold text-white' id='tbHomeFullDate'>Senin, 28 Desember 2026</span>
+                    <p class='text-3xl font-extrabold tracking-tight leading-tight text-white m-0' id='tbHomeAgeText'>24 Hari</p>
+                    <p class='inline-flex items-center justify-center gap-1 text-[11px] font-medium text-sky-100 m-0'>
+                        <span>Perjalanan Tumbuh Kembang si Kecil</span>
+                        <svg aria-hidden='true' class='w-3.5 h-3.5 fill-rose-300 text-rose-300 shrink-0' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+                            <path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/>
+                        </svg>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Pengingat Imunisasi (Otomatis H-3 s/d terlewat) -->
+            <div class='hidden' id='tbHomeVaccineReminder'></div>
+
+            <!-- Ringkasan Hari Ini (Grid 2x2 Interaktif) -->
+            <section class='grid grid-cols-2 gap-3'>
+                <div class='relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-white rounded-3xl p-4 border border-sky-200/80 shadow-sm flex flex-col justify-between gap-2.5 cursor-pointer hover:border-sky-300 active:scale-[0.98] transition' id='tbHomeCardMilk' role='button' tabindex='0'>
+                    <div class='flex items-center justify-between gap-1.5'>
+                        <span class='text-[10px] font-extrabold text-sky-700 uppercase tracking-wide'>Minum</span>
+                        <span class='w-8 h-8 rounded-2xl bg-sky-500 text-white shadow-sm shadow-sky-500/25 flex items-center justify-center shrink-0'>
+                            <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24'><path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/><path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <p class='text-2xl font-extrabold text-slate-900 tracking-tight leading-none m-0'><span id='tbHomeTotalMl'>0</span> <span class='text-xs font-bold text-sky-600'>mL</span></p>
+                        <p class='text-[11px] font-semibold text-slate-500 mt-1 m-0 truncate' id='tbHomeCount'>0 kali</p>
+                    </div>
+                    <p class='inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-100 text-[10px] font-bold text-sky-700 m-0 max-w-full truncate' id='tbHomeLastAgo'>Belum ada data</p>
+                </div>
+
+                <div class='relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-white rounded-3xl p-4 border border-rose-200/80 shadow-sm flex flex-col justify-between gap-2.5 cursor-pointer hover:border-rose-300 active:scale-[0.98] transition' id='tbHomeCardDbf' role='button' tabindex='0'>
+                    <div class='flex items-center justify-between gap-1.5'>
+                        <span class='text-[10px] font-extrabold text-rose-700 uppercase tracking-wide'>DBF</span>
+                        <span class='w-8 h-8 rounded-2xl bg-rose-500 text-white shadow-sm shadow-rose-500/25 flex items-center justify-center shrink-0'>
+                            <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24'><path d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <p class='text-2xl font-extrabold text-slate-900 tracking-tight leading-none m-0'><span id='tbHomeDbfCount'>0</span> <span class='text-xs font-bold text-rose-600'>sesi</span></p>
+                        <p class='text-[11px] font-semibold text-slate-500 mt-1 m-0 truncate' id='tbHomeDbfDuration'>0 mnt</p>
+                    </div>
+                    <p class='inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-100 text-[10px] font-bold text-rose-700 m-0 max-w-full truncate' id='tbHomeDbfLast'>Belum ada data</p>
+                </div>
+
+                <div class='relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-white rounded-3xl p-4 border border-emerald-200/80 shadow-sm flex flex-col justify-between gap-2.5 cursor-pointer hover:border-emerald-300 active:scale-[0.98] transition' id='tbHomeCardDiaper' role='button' tabindex='0'>
+                    <div class='flex items-center justify-between gap-1.5'>
+                        <span class='text-[10px] font-extrabold text-emerald-700 uppercase tracking-wide'>Popok</span>
+                        <span class='w-8 h-8 rounded-2xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/25 flex items-center justify-center shrink-0'>
+                            <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24'><path d='M3 6h18v4a9 9 0 0 1-9 9 9 9 0 0 1-9-9V6Z'/><path d='M3 10h4a3 3 0 0 1 3 3v5.7'/><path d='M21 10h-4a3 3 0 0 0-3 3v5.7'/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <p class='text-2xl font-extrabold text-slate-900 tracking-tight leading-none m-0'><span id='tbHomeDiaperTotal'>0</span> <span class='text-xs font-bold text-emerald-600'>kali</span></p>
+                        <p class='text-[11px] font-semibold text-slate-500 mt-1 m-0 truncate' id='tbHomeDiaperLastTime'>--:--</p>
+                    </div>
+                    <p class='inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-100 text-[10px] font-bold text-emerald-700 m-0 max-w-full truncate' id='tbHomeDiaperLastAgo'>Belum ada data</p>
+                </div>
+
+                <div class='relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-white rounded-3xl p-4 border border-indigo-200/80 shadow-sm flex flex-col justify-between gap-2.5 cursor-pointer hover:border-indigo-300 active:scale-[0.98] transition' id='tbHomeCardSleep' role='button' tabindex='0'>
+                    <div class='flex items-center justify-between gap-1.5'>
+                        <span class='text-[10px] font-extrabold text-indigo-700 uppercase tracking-wide'>Tidur</span>
+                        <span class='w-8 h-8 rounded-2xl bg-indigo-500 text-white shadow-sm shadow-indigo-500/25 flex items-center justify-center shrink-0'>
+                            <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
+                        </span>
+                    </div>
+                    <div>
+                        <p class='text-xl font-extrabold text-slate-900 tracking-tight leading-tight m-0 truncate' id='tbHomeSleepTotal'>0 mnt</p>
+                        <p class='text-[11px] font-semibold text-slate-500 mt-1 m-0 truncate' id='tbHomeSleepCount'>0 sesi</p>
+                    </div>
+                    <p class='inline-flex items-center self-start px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-100 text-[10px] font-bold text-indigo-700 m-0 max-w-full truncate' id='tbHomeSleepLast'>Belum ada data</p>
+                </div>
+            </section>
+
+            <!-- Kartu Tumbuh Kembang Terbaru -->
+            <section class='bg-white rounded-3xl p-4 border border-slate-100 shadow-sm space-y-3'>
+                <div class='flex items-center justify-between gap-2'>
+                    <div>
+                        <h2 class='text-xs font-extrabold text-slate-800 m-0'>Tumbuh Kembang</h2>
+                        <p class='text-[10px] text-slate-400 m-0' id='tbHomeGrowthUpdated'>Belum diperbarui</p>
+                    </div>
+                    <button class='text-[11px] font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-xl transition active:scale-95' id='tbOpenGrowthModalBtn' type='button'>
+                        Update
+                    </button>
+                </div>
+                <div class='grid grid-cols-2 gap-2.5'>
+                    <div class='bg-sky-50/70 border border-sky-100 rounded-2xl p-3 text-center flex flex-col items-center gap-1.5'>
+                        <svg class='w-7 h-7' fill='none' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'>
+                            <rect fill='#e0f2fe' height='34' rx='12' stroke='#38bdf8' stroke-width='3' width='48' x='8' y='20'/>
+                            <rect fill='#ffffff' height='12' rx='6' stroke='#0284c7' stroke-width='2.5' width='24' x='20' y='26'/>
+                            <path d='M32 36L37 30' stroke='#f43f5e' stroke-linecap='round' stroke-width='2.5'/>
+                            <circle cx='32' cy='36' fill='#0284c7' r='2.2'/>
+                            <path d='M20 20C20 14 44 14 44 20' fill='#bae6fd' stroke='#38bdf8' stroke-linecap='round' stroke-width='3'/>
+                        </svg>
+                        <p class='text-[10px] font-semibold text-sky-700 m-0'>Berat Badan</p>
+                        <p class='text-sm font-extrabold text-slate-800 m-0' id='tbHomeWeightVal'>-- kg</p>
+                        <span class='text-[10px] font-semibold text-slate-400' id='tbHomeWeightDiff'>Lahir: -- kg</span>
+                    </div>
+                    <div class='bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 text-center flex flex-col items-center gap-1.5'>
+                        <svg class='w-7 h-7' fill='none' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'>
+                            <rect fill='#d1fae5' height='52' rx='10' stroke='#10b981' stroke-width='3' width='24' x='20' y='6'/>
+                            <path d='M20 16H29M20 24H26M20 32H30M20 40H26M20 48H29' stroke='#059669' stroke-linecap='round' stroke-width='2.5'/>
+                            <path d='M48 22V10M48 10L44 14M48 10L52 14' stroke='#10b981' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5'/>
+                        </svg>
+                        <p class='text-[10px] font-semibold text-emerald-700 m-0'>Tinggi Badan</p>
+                        <p class='text-sm font-extrabold text-slate-800 m-0' id='tbHomeHeightVal'>-- cm</p>
+                        <span class='text-[10px] font-semibold text-slate-400' id='tbHomeHeightDiff'>Lahir: -- cm</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aktivitas Terakhir Hari Ini -->
+            <section class='bg-white rounded-3xl p-4 border border-slate-100 shadow-sm space-y-2.5'>
+                <div class='flex items-center justify-between gap-2'>
+                    <h2 class='text-xs font-extrabold text-slate-800 m-0'>Aktivitas Terakhir</h2>
+                    <span class='text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full'>3 terbaru hari ini</span>
+                </div>
+                <div class='space-y-2' id='tbHomeRecentList'></div>
+            </section>
+        </div>
+
+        <!-- PANEL 1: MINUM SUSU -->
+        <div class='hidden space-y-4' id='tbMilkTabPanel'>
+            <!-- Banner Konteks Tanggal Aktif / Edit -->
+            <div class='hidden rounded-2xl px-3.5 py-2.5 border flex items-center justify-between gap-2' id='tbMilkDateBanner'></div>
+
+            <section class='bg-gradient-to-br from-baby-500 to-baby-600 rounded-3xl p-5 text-white shadow-lg shadow-baby-500/20 relative overflow-hidden'>
+                <div class='relative z-10'>
+                    <div class='flex items-start justify-between'>
+                        <div>
+                            <p class='text-baby-100 text-xs font-medium mb-1'>Total Minum Hari Ini</p>
+                            <div class='flex items-baseline gap-1.5'>
+                                <span class='text-4xl font-extrabold tracking-tight' id='tbSummaryTotalMl'>0</span>
+                                <span class='text-lg font-semibold text-baby-100'>mL</span>
+                            </div>
+                        </div>
+                        <div class='text-right'>
+                            <p class='text-baby-100 text-[11px] font-medium mb-0.5'>Terakhir Minum</p>
+                            <p class='text-lg font-bold leading-tight' id='tbSummaryLastTime'>--:--</p>
+                            <p class='text-[11px] text-baby-100/90 mt-0.5' id='tbSummaryLastAgo'>Belum ada data</p>
+                        </div>
+                    </div>
+                    <div class='h-px bg-white/15 my-4'></div>
+                    <div class='grid grid-cols-3 gap-2'>
+                        <div class='bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 text-center'>
+                            <p class='text-[10px] text-baby-100 font-medium uppercase tracking-wider'>Frekuensi</p>
+                            <p class='text-sm font-bold mt-0.5' id='tbSummaryCount'>0 kali</p>
+                        </div>
+                        <div class='bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 text-center'>
+                            <p class='text-[10px] text-baby-100 font-medium uppercase tracking-wider'>Rata-rata</p>
+                            <p class='text-sm font-bold mt-0.5' id='tbSummaryAvg'>0 mL</p>
+                        </div>
+                        <div class='bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 text-center'>
+                            <p class='text-[10px] text-baby-100 font-medium uppercase tracking-wider'>ASI / Sufor / DBF</p>
+                            <p class='text-[11px] font-bold mt-1 leading-tight' id='tbSummaryTypeSplit'>0 / 0 / 0 mnt</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class='bg-white rounded-3xl p-4 shadow-sm border border-baby-100' id='tbFormSection'>
+                <div class='flex items-center justify-between mb-3'>
+                    <h2 class='text-sm font-bold text-slate-800 flex items-center gap-2 m-0' id='tbFormTitle'>
+                        <span class='w-6 h-6 rounded-lg bg-baby-100 text-baby-600 flex items-center justify-center'>+</span>
+                        Catat Minum Susu
+                    </h2>
+                    <button class='hidden text-xs font-semibold text-rose-500 hover:text-rose-600 px-2.5 py-1 rounded-lg bg-rose-50' id='tbCancelEditBtn' type='button'>Batal Edit</button>
+                </div>
+
+                <form class='space-y-3.5' id='tbMilkForm'>
+                    <input id='tbEditingId' type='hidden' value=''/>
+                    <input id='tbMilkTypeInput' type='hidden' value='ASI'/>
+
+                    <div id='tbQuickMlSection'>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1.5'>Pilihan Cepat (mL)</label>
+                        <div class='grid grid-cols-5 gap-1.5'>
+                            <button class='tb-quick-ml-btn py-2 rounded-xl border border-baby-200 bg-baby-50 text-baby-700 font-bold text-xs transition active:scale-95' data-ml='30' type='button'>30</button>
+                            <button class='tb-quick-ml-btn py-2 rounded-xl border border-baby-200 bg-baby-50 text-baby-700 font-bold text-xs transition active:scale-95' data-ml='60' type='button'>60</button>
+                            <button class='tb-quick-ml-btn py-2 rounded-xl border border-baby-200 bg-baby-50 text-baby-700 font-bold text-xs transition active:scale-95' data-ml='90' type='button'>90</button>
+                            <button class='tb-quick-ml-btn py-2 rounded-xl border border-baby-200 bg-baby-50 text-baby-700 font-bold text-xs transition active:scale-95' data-ml='120' type='button'>120</button>
+                            <button class='tb-quick-ml-btn py-2 rounded-xl border border-baby-200 bg-baby-50 text-baby-700 font-bold text-xs transition active:scale-95' data-ml='150' type='button'>150</button>
+                        </div>
+                    </div>
+
+                    <div class='grid grid-cols-2 gap-2.5'>
+                        <div id='tbAmountGroup'>
+                            <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbAmountInput'>Jumlah (mL)</label>
+                            <input class='w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-baby-400 focus:bg-white transition' id='tbAmountInput' inputmode='numeric' max='500' min='1' placeholder='Misal: 60' required='required' type='number'/>
+                        </div>
+                        <div class='hidden' id='tbDbfStartGroup'>
+                            <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbDbfStartInput'>Jam Mulai</label>
+                            <input class='w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:bg-white transition' id='tbDbfStartInput' type='time'/>
+                        </div>
+                        <div>
+                            <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbTimeInput' id='tbTimeInputLabel'>Jam Minum</label>
+                            <input class='w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-baby-400 focus:bg-white transition' id='tbTimeInput' required='required' type='time'/>
+                        </div>
+                    </div>
+
+                    <!-- Timer DBF Langsung -->
+                    <div class='hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/80 border border-rose-200/80' id='tbDbfTimerBar'>
+                        <div class='flex items-center gap-2 min-w-0'>
+                            <span class='w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0' id='tbDbfTimerDot'></span>
+                            <div class='leading-tight'>
+                                <p class='text-[10px] font-bold text-rose-700 uppercase tracking-wide m-0'>Timer DBF</p>
+                                <p class='text-sm font-extrabold text-rose-800 tabular-nums m-0' id='tbDbfTimerDisplay'>00:00</p>
+                            </div>
+                        </div>
+                        <button class='px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition active:scale-95 shrink-0' id='tbDbfTimerToggleBtn' type='button'>
+                            Mulai Timer
+                        </button>
+                    </div>
+
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1.5'>Jenis Susu</label>
+                        <div class='grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl h-10'>
+                            <button class='tb-milk-type-btn rounded-lg text-xs font-bold transition bg-white text-baby-700 shadow-sm' data-type='ASI' type='button'>ASI</button>
+                            <button class='tb-milk-type-btn rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-700' data-type='Sufor' type='button'>Sufor</button>
+                            <button class='tb-milk-type-btn rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-700' data-type='DBF' type='button'>DBF</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbNoteInput'>Catatan <span class='font-normal text-slate-400'>(opsional)</span></label>
+                        <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-baby-400 focus:bg-white transition' id='tbNoteInput' placeholder='Contoh: Habis, gumoh sedikit...' type='text'/>
+                    </div>
+
+                    <button class='w-full py-3 rounded-xl bg-baby-600 hover:bg-baby-700 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-baby-500/25 transition' id='tbSubmitBtn' type='submit'>
+                        <span>Simpan Catatan</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class='bg-white rounded-3xl p-4 shadow-sm border border-baby-100 space-y-3'>
+                <div class='flex items-center justify-between'>
+                    <h2 class='text-sm font-bold text-slate-800 m-0'>Perbandingan 3 Hari</h2>
+                    <span class='text-[10px] font-semibold text-baby-600 bg-baby-50 px-2 py-0.5 rounded-full'>2 hr lalu s/d hari ini</span>
+                </div>
+                <div class='grid grid-cols-3 gap-2' id='tbMilkComparisonGrid'></div>
+            </section>
+
+            <section class='space-y-2.5'>
+                <div class='flex items-center justify-between px-1 gap-2'>
+                    <h2 class='text-sm font-bold text-slate-800 m-0 truncate' id='tbMilkHistoryHeading'>Riwayat Jam Minum</h2>
+                    <span class='text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full shrink-0' id='tbHistoryBadgeCount'>0 catatan</span>
+                </div>
+                <div class='space-y-2.5' id='tbHistoryList'></div>
+                <div class='hidden bg-white rounded-3xl border border-dashed border-baby-200 p-8 text-center' id='tbEmptyState'>
+                    <p class='text-sm font-bold text-slate-700'>Belum ada catatan di tanggal ini</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANEL 2: GANTI POPOK -->
+        <div class='hidden space-y-4' id='tbDiaperTabPanel'>
+            <!-- Banner Konteks Tanggal Aktif / Edit -->
+            <div class='hidden rounded-2xl px-3.5 py-2.5 border flex items-center justify-between gap-2' id='tbDiaperDateBanner'></div>
+
+            <section class='bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-5 text-white shadow-lg shadow-emerald-500/20'>
+                <div class='flex items-start justify-between'>
+                    <div>
+                        <p class='text-emerald-100 text-xs font-medium mb-1'>Total Ganti Popok</p>
+                        <div class='flex items-baseline gap-1.5'>
+                            <span class='text-4xl font-extrabold tracking-tight' id='tbDiaperTotalCount'>0</span>
+                            <span class='text-lg font-semibold text-emerald-100'>kali</span>
+                        </div>
+                    </div>
+                    <div class='text-right'>
+                        <p class='text-emerald-100 text-[11px] font-medium mb-0.5'>Terakhir Ganti</p>
+                        <p class='text-lg font-bold leading-tight' id='tbDiaperLastTime'>--:--</p>
+                        <p class='text-[11px] text-emerald-100/90 mt-0.5' id='tbDiaperLastAgo'>Belum ada data</p>
+                    </div>
+                </div>
+                <div class='h-px bg-white/15 my-4'></div>
+                <div class='grid grid-cols-3 gap-2'>
+                    <div class='bg-white/15 rounded-2xl p-2.5 text-center'>
+                        <p class='text-[10px] text-emerald-100 font-medium uppercase'>Pipis</p>
+                        <p class='text-base font-bold mt-0.5' id='tbDiaperPeeCount'>0 kali</p>
+                    </div>
+                    <div class='bg-white/15 rounded-2xl p-2.5 text-center'>
+                        <p class='text-[10px] text-emerald-100 font-medium uppercase'>BAB</p>
+                        <p class='text-base font-bold mt-0.5' id='tbDiaperPoopCount'>0 kali</p>
+                    </div>
+                    <div class='bg-white/15 rounded-2xl p-2.5 text-center'>
+                        <p class='text-[10px] text-emerald-100 font-medium uppercase'>Pipis + BAB</p>
+                        <p class='text-base font-bold mt-0.5' id='tbDiaperBothCount'>0 kali</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class='bg-white rounded-3xl p-4 shadow-sm border border-emerald-100' id='tbDiaperFormSection'>
+                <div class='flex items-center justify-between mb-3'>
+                    <h2 class='text-sm font-bold text-slate-800 m-0' id='tbDiaperFormTitle'>Catat Ganti Popok</h2>
+                    <button class='hidden text-xs font-semibold text-rose-500 px-2.5 py-1 rounded-lg bg-rose-50' id='tbCancelDiaperEditBtn' type='button'>Batal Edit</button>
+                </div>
+                <form class='space-y-3.5' id='tbDiaperForm'>
+                    <input id='tbDiaperEditingId' type='hidden' value=''/>
+                    <input id='tbDiaperTypeInput' type='hidden' value='Pipis'/>
+                    <div class='grid grid-cols-3 gap-2'>
+                        <button class='tb-diaper-type-btn py-3 px-2 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-bold text-xs' data-diaper-type='Pipis' type='button'>💧 Pipis</button>
+                        <button class='tb-diaper-type-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs' data-diaper-type='BAB' type='button'>💩 BAB</button>
+                        <button class='tb-diaper-type-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs' data-diaper-type='Pipis + BAB' type='button'>💧💩 Keduanya</button>
+                    </div>
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbDiaperTimeInput'>Jam Ganti Popok</label>
+                        <input class='w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800' id='tbDiaperTimeInput' required='required' type='time'/>
+                    </div>
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1.5' for='tbDiaperNoteInput'>Catatan (opsional)</label>
+                        <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700' id='tbDiaperNoteInput' placeholder='Contoh: Warna kuning...' type='text'/>
+                    </div>
+                    <button class='w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition' id='tbDiaperSubmitBtn' type='submit'>
+                        <span>Simpan Ganti Popok</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class='bg-white rounded-3xl p-4 shadow-sm border border-emerald-100 space-y-3'>
+                <div class='flex items-center justify-between'>
+                    <h2 class='text-sm font-bold text-slate-800 m-0'>Perbandingan 3 Hari</h2>
+                    <span class='text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full'>2 hr lalu s/d hari ini</span>
+                </div>
+                <div class='grid grid-cols-3 gap-2' id='tbDiaperComparisonGrid'></div>
+            </section>
+
+            <section class='space-y-2.5'>
+                <div class='flex items-center justify-between px-1 gap-2'>
+                    <h2 class='text-sm font-bold text-slate-800 m-0 truncate' id='tbDiaperHistoryHeading'>Riwayat Ganti Popok</h2>
+                    <span class='text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full shrink-0' id='tbDiaperHistoryBadgeCount'>0 catatan</span>
+                </div>
+                <div class='space-y-2.5' id='tbDiaperHistoryList'></div>
+                <div class='hidden bg-white rounded-3xl border border-dashed border-emerald-200 p-8 text-center' id='tbDiaperEmptyState'>
+                    <p class='text-sm font-bold text-slate-700'>Belum ada catatan ganti popok</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANEL 2.5: GRAFIK / HISTORI BULANAN -->
+        <div class='hidden space-y-4' id='tbHistoryTabPanel'>
+            <section class='bg-gradient-to-br from-amber-500 to-orange-500 rounded-3xl px-4 py-4 shadow-lg shadow-orange-500/20 text-white'>
+                <div class='flex items-center justify-between gap-2'>
+                    <button aria-label='Bulan Sebelumnya' class='w-9 h-9 rounded-2xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition active:scale-95 shrink-0' id='tbPrevMonthBtn' type='button'>
+                        <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><polyline points='15 18 9 12 15 6'/></svg>
+                    </button>
+                    <div class='text-center min-w-0 flex-1'>
+                        <span class='inline-block text-[10px] font-bold text-amber-100 uppercase tracking-widest'>Rekap Bulanan</span>
+                        <h2 class='text-lg font-extrabold text-white mt-0.5 mb-0 truncate leading-tight' id='tbHistoryMonthLabel'>Desember 2026</h2>
+                    </div>
+                    <button aria-label='Bulan Berikutnya' class='w-9 h-9 rounded-2xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition active:scale-95 shrink-0' id='tbNextMonthBtn' type='button'>
+                        <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><polyline points='9 18 15 12 9 6'/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <section class='bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3'>
+                <div class='flex items-center justify-between gap-2'>
+                    <div class='grid grid-cols-4 gap-1 p-1 bg-slate-100/80 rounded-xl flex-1'>
+                        <button class='py-1.5 px-1 rounded-lg text-[10px] font-bold transition bg-white text-orange-600 shadow-xs truncate' id='tbHistorySubSleepBtn' type='button'>Jam Tidur</button>
+                        <button class='py-1.5 px-1 rounded-lg text-[10px] font-bold transition text-slate-500 hover:text-orange-600 truncate' id='tbHistorySubVaccineBtn' type='button'>Imunisasi</button>
+                        <button class='py-1.5 px-1 rounded-lg text-[10px] font-bold transition text-slate-500 hover:text-orange-600 truncate' id='tbHistorySubNotesBtn' type='button'>Catatan</button>
+                        <button class='py-1.5 px-1 rounded-lg text-[10px] font-bold transition text-slate-500 hover:text-orange-600 truncate' id='tbHistorySubSummaryBtn' type='button'>Ringkasan</button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB: RINGKASAN -->
+                <div class='hidden space-y-3' id='tbHistorySummaryPane' style='display:none;'>
+                    <div class='overflow-hidden rounded-2xl border border-amber-100' id='tbMonthlyHistoryTableWrap'>
+                        <table class='w-full text-xs m-0 border-collapse'>
+                            <thead>
+                                <tr class='bg-amber-50/70 text-amber-800 text-[10px] uppercase border-b border-amber-100'>
+                                    <th class='px-3 py-2.5 text-left font-bold'>Tanggal</th>
+                                    <th class='px-2 py-2.5 text-center font-bold'>Total Minum</th>
+                                    <th class='px-2 py-2.5 text-center font-bold'>Ganti Popok</th>
+                                    <th class='px-3 py-2.5 text-center font-bold'>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class='divide-y divide-slate-100' id='tbMonthlyHistoryList'/>
+                        </table>
+                    </div>
+                    <div class='hidden py-8 text-center' id='tbMonthlyHistoryEmptyState'>
+                        <p class='text-sm font-bold text-slate-600'>Belum ada data di bulan ini</p>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB: CATATAN (RIWAYAT SAKIT ANAK) -->
+                <div class='hidden space-y-3' id='tbHistoryNotesPane' style='display:none;'>
+                    <div class='bg-gradient-to-br from-rose-50 via-white to-orange-50 border border-rose-100 rounded-2xl p-3.5 flex items-center justify-between gap-2'>
+                        <div>
+                            <p class='text-[10px] font-bold text-rose-600 uppercase tracking-wide m-0'>Riwayat Sakit Anak</p>
+                            <p class='text-xs font-extrabold text-slate-800 m-0 mt-0.5'>Catatan keluhan, suhu &amp; obat</p>
+                        </div>
+                        <span class='text-[10px] font-bold bg-rose-100 text-rose-700 px-2.5 py-1 rounded-full shrink-0' id='tbSickCountBadge'>0 catatan</span>
+                    </div>
+
+                    <form class='space-y-2.5 p-3 rounded-2xl bg-slate-50/70 border border-slate-100' id='tbSickForm'>
+                        <input id='tbSickEditingId' type='hidden' value=''/>
+                        <div class='grid grid-cols-2 gap-2'>
+                            <div>
+                                <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSickDateInput'>Tanggal</label>
+                                <input class='w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-300' id='tbSickDateInput' required='required' type='date'/>
+                            </div>
+                            <div>
+                                <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSickTempInput'>Suhu &#176;C <span class='font-normal text-slate-400'>(opsional)</span></label>
+                                <input class='w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-300' id='tbSickTempInput' max='43' min='34' placeholder='Misal: 37.8' step='0.1' type='number'/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSickSymptomInput'>Keluhan / Gejala</label>
+                            <input class='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-300' id='tbSickSymptomInput' placeholder='Contoh: Demam, batuk pilek, diare...' required='required' type='text'/>
+                        </div>
+                        <div>
+                            <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSickMedicineInput'>Obat / Tindakan <span class='font-normal text-slate-400'>(opsional)</span></label>
+                            <input class='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300' id='tbSickMedicineInput' placeholder='Contoh: Paracetamol drop 0.6 ml, kompres hangat...' type='text'/>
+                        </div>
+                        <div>
+                            <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSickNoteInput'>Catatan Dokter / Tambahan <span class='font-normal text-slate-400'>(opsional)</span></label>
+                            <input class='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300' id='tbSickNoteInput' placeholder='Contoh: Sudah membaik hari ke-2, kontrol ulang...' type='text'/>
+                        </div>
+                        <button class='w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-xs transition active:scale-95' id='tbSickSubmitBtn' type='submit'>Simpan Riwayat Sakit</button>
+                        <button class='hidden w-full py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition' id='tbCancelSickEditBtn' type='button'>Batal Edit</button>
+                    </form>
+
+                    <div class='space-y-2' id='tbSickHistoryList'></div>
+                </div>
+
+                <!-- SUB-TAB: IMUNISASI -->
+                <div class='hidden space-y-2.5' id='tbHistoryVaccinePane' style='display:none;'>
+                    <div class='flex items-center justify-between'>
+                        <span class='text-xs font-bold text-slate-700'>Jadwal Imunisasi (IDAI)</span>
+                        <span class='text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full' id='tbVaccineProgressBadge'>0 / 10 selesai</span>
+                    </div>
+                    <div class='space-y-2' id='tbVaccineList'></div>
+                </div>
+
+                <!-- SUB-TAB: JAM TIDUR -->
+                <div class='space-y-3' id='tbHistorySleepPane' style='display:block;'>
+                    <div class='bg-gradient-to-br from-indigo-50 via-white to-violet-50 border border-indigo-100 rounded-2xl p-3.5 flex items-center justify-between gap-2'>
+                        <div>
+                            <p class='text-[10px] font-bold text-indigo-600 uppercase tracking-wide m-0'>Total Tidur Hari Ini</p>
+                            <p class='text-xl font-extrabold text-slate-900 m-0 mt-0.5' id='tbSleepTotalToday'>0 mnt</p>
+                        </div>
+                        <span class='text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full' id='tbSleepCountToday'>0 sesi</span>
+                    </div>
+
+                    <form class='space-y-2.5 p-3 rounded-2xl bg-slate-50/70 border border-slate-100' id='tbSleepForm'>
+                        <input id='tbSleepEditingId' type='hidden' value=''/>
+                        <div class='grid grid-cols-2 gap-2'>
+                            <div>
+                                <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSleepStartInput'>Jam Tidur</label>
+                                <input class='w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-300' id='tbSleepStartInput' required='required' type='time'/>
+                            </div>
+                            <div>
+                                <label class='block text-[10px] font-semibold text-slate-500 mb-1' for='tbSleepEndInput'>Jam Bangun</label>
+                                <input class='w-full px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-300' id='tbSleepEndInput' required='required' type='time'/>
+                            </div>
+                        </div>
+                        <input class='w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300' id='tbSleepNoteInput' placeholder='Catatan tidur (opsional, mis: tidur siang pulas)' type='text'/>
+                        <div class='grid grid-cols-2 gap-2'>
+                            <button class='py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200/80 font-bold text-xs transition active:scale-95' id='tbSleepTimerBtn' type='button'>Mulai Timer</button>
+                            <button class='py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs shadow-xs transition active:scale-95' id='tbSleepSubmitBtn' type='submit'>Simpan Tidur</button>
+                        </div>
+                        <button class='hidden w-full py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition' id='tbCancelSleepEditBtn' type='button'>Batal Edit</button>
+                    </form>
+
+                    <div class='space-y-1.5' id='tbSleepHistoryList'></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PANEL 3: PENGATURAN -->
+        <div class='hidden space-y-4' id='tbSettingsTabPanel'>
+            <section class='relative overflow-hidden bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 rounded-3xl p-4 text-white shadow-lg shadow-sky-400/20 flex items-center justify-between gap-3'>
+                <div class='min-w-0 relative z-10'>
+                    <p class='text-[10px] font-bold text-sky-50 uppercase tracking-wider m-0'>Pengaturan Aplikasi</p>
+                    <h2 class='text-base font-extrabold text-white m-0 mt-0.5 truncate'>Profil &amp; Sinkronisasi</h2>
+                </div>
+                <div class='w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs flex items-center justify-center shrink-0 relative z-10'>
+                    <svg class='w-5 h-5 text-white' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>
+                </div>
+            </section>
+
+            <div class='bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3'>
+                <div>
+                    <h2 class='text-sm font-bold text-slate-800 m-0'>Profil Bayi</h2>
+                    <p class='text-[11px] text-slate-400 m-0'>Identitas &amp; ukuran lahir si Kecil</p>
+                </div>
+                <form class='space-y-2.5' id='tbProfileForm'>
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbProfileNameInput'>Nama Bayi</label>
+                        <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:bg-white transition' id='tbProfileNameInput' required='required' type='text'/>
+                    </div>
+                    <div>
+                        <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbProfileBirthdateInput'>Tanggal Lahir</label>
+                        <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:bg-white transition' id='tbProfileBirthdateInput' required='required' type='date'/>
+                    </div>
+                    <div class='grid grid-cols-2 gap-2.5'>
+                        <div>
+                            <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbProfileBirthWeightInput'>Berat Lahir (kg)</label>
+                            <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:bg-white transition' id='tbProfileBirthWeightInput' min='0' placeholder='Contoh: 3.20' step='0.01' type='number'/>
+                        </div>
+                        <div>
+                            <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbProfileBirthLengthInput'>Panjang Lahir (cm)</label>
+                            <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:bg-white transition' id='tbProfileBirthLengthInput' min='0' placeholder='Contoh: 49.0' step='0.1' type='number'/>
+                        </div>
+                    </div>
+                    <button class='w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs shadow-sm shadow-sky-500/20 transition active:scale-[0.98]' type='submit'>
+                        Simpan Profil Bayi
+                    </button>
+                </form>
+            </div>
+
+            <div class='bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3'>
+                <div>
+                    <h2 class='text-sm font-bold text-slate-800 m-0'>Sinkronisasi Google</h2>
+                    <p class='text-[11px] text-slate-400 m-0'>Hubungkan ke Spreadsheet &amp; Apps Script</p>
+                </div>
+                <form class='space-y-2.5' id='tbSheetsUrlForm'>
+                    <input class='w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:bg-white transition' id='tbSheetsUrlInput' placeholder='https://script.google.com/macros/s/.../exec' type='url'/>
+                    <div class='grid grid-cols-2 gap-2'>
+                        <button class='py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs shadow-sm shadow-sky-500/20 transition active:scale-[0.98]' type='submit'>Simpan URL</button>
+                        <button class='py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-100 font-bold text-xs transition active:scale-[0.98]' id='tbPullSheetsBtn' type='button'>Tarik Data</button>
+                    </div>
+                    <button class='w-full py-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-100 text-sky-700 border border-sky-100 font-bold text-xs transition active:scale-[0.98]' id='tbPushSheetsBtn' type='button'>Kirim Semua Data Online</button>
+                </form>
+            </div>
+
+            <div class='bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2.5'>
+                <div>
+                    <h3 class='text-sm font-bold text-slate-800 m-0'>Manajemen Data</h3>
+                    <p class='text-[11px] text-slate-400 m-0'>Cadangkan, pulihkan, atau reset data lokal</p>
+                </div>
+                <button class='w-full flex items-center gap-3 p-3.5 rounded-2xl border border-slate-100 bg-sky-50/40 hover:bg-sky-50 text-left transition active:scale-[0.98]' id='tbBackupDataBtn' type='button'>
+                    <div class='w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0'>
+                        <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' x2='12' y1='15' y2='3'/></svg>
+                    </div>
+                    <div class='min-w-0'>
+                        <p class='text-xs font-bold text-slate-800 m-0'>Backup Data</p>
+                        <p class='text-[10px] text-slate-500 m-0'>Unduh Cadangan Data JSON</p>
+                    </div>
+                </button>
+                <label class='w-full flex items-center gap-3 p-3.5 rounded-2xl border border-slate-100 bg-indigo-50/40 hover:bg-indigo-50 text-left transition active:scale-[0.98] cursor-pointer'>
+                    <div class='w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0'>
+                        <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='17 8 12 3 7 8'/><line x1='12' x2='12' y1='3' y2='15'/></svg>
+                    </div>
+                    <div class='min-w-0'>
+                        <p class='text-xs font-bold text-slate-800 m-0'>Restore Data</p>
+                        <p class='text-[10px] text-slate-500 m-0'>Pulihkan data dari file backup JSON</p>
+                    </div>
+                    <input accept='.json,application/json' class='hidden' id='tbRestoreFileInput' type='file'/>
+                </label>
+                <button class='w-full flex items-center gap-3 p-3.5 rounded-2xl border border-rose-100 bg-rose-50/50 hover:bg-rose-50 text-left transition active:scale-[0.98]' id='tbResetLocalDataBtn' type='button'>
+                    <div class='w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0'>
+                        <svg class='w-4 h-4' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><polyline points='3 6 5 6 21 6'/><path d='M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'/><path d='M10 11v6'/><path d='M14 11v6'/><path d='M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'/></svg>
+                    </div>
+                    <div class='min-w-0'>
+                        <p class='text-xs font-bold text-rose-700 m-0'>Reset Data</p>
+                        <p class='text-[10px] text-rose-500 m-0'>Hapus Semua Catatan &amp; Profil</p>
+                    </div>
+                </button>
+            </div>
+
+            <div class='bg-white rounded-3xl p-4 shadow-sm border border-slate-100 text-center space-y-1'>
+                <p class='text-[11px] font-bold text-slate-700 m-0'>Timi Baby Versi 2.1.6</p>
+                <p class='text-[10px] font-medium text-slate-400 m-0'>Powered by D Project - &#169; <span id='tbFooterYear'>2026</span></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigasi Bawah Permanen (5 Menu) -->
+    <nav aria-label='Menu Utama' class='fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 grid grid-cols-5 gap-1 p-1.5 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-[0_-6px_20px_-6px_rgba(15,23,42,0.08)] no-print' id='tbMainTabNav'>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-slate-100/80 text-violet-600' id='tbTabHomeBtn' type='button'>
+            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><polyline points='9 22 9 12 15 12 15 22'/></svg>
+            <span class='truncate'>Home</span>
+        </button>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabMilkBtn' type='button'>
+            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M10 2v2'/><path d='M14 2v2'/><path d='M10 4h4l1 3H9l1-3Z'/><path d='M7 7h10v11a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V7Z'/></svg>
+            <span class='truncate'>Minum</span>
+        </button>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabDiaperBtn' type='button'>
+            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><path d='M3 6h18v4a9 9 0 0 1-9 9 9 9 0 0 1-9-9V6Z'/><path d='M3 10h4a3 3 0 0 1 3 3v5.7'/><path d='M21 10h-4a3 3 0 0 0-3 3v5.7'/></svg>
+            <span class='truncate'>Popok</span>
+        </button>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabHistoryBtn' type='button'>
+            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><line x1='18' x2='18' y1='20' y2='10'/><line x1='12' x2='12' y1='20' y2='4'/><line x1='6' x2='6' y1='20' y2='14'/></svg>
+            <span class='truncate'>Grafik</span>
+        </button>
+        <button class='flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60' id='tbTabSettingBtn' type='button'>
+            <svg class='w-4 h-4 shrink-0' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z'/></svg>
+            <span class='truncate'>Setting</span>
+        </button>
+    </nav>
+</div>
+
+<!-- Modal Update Tumbuh Kembang -->
+<div class='fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 no-print' id='tbGrowthModal'>
+    <div class='bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-3'>
+        <div class='flex items-center justify-between'>
+            <h3 class='text-sm font-bold text-slate-800 m-0'>Update Tumbuh Kembang</h3>
+            <button class='text-slate-400 hover:text-slate-600 p-1 rounded-lg text-sm font-bold' id='tbCloseGrowthModalBtn' type='button'>&#10005;</button>
+        </div>
+        <form class='space-y-2.5' id='tbGrowthForm'>
+            <input id='tbGrowthEditingId' type='hidden' value=''/>
+            <div>
+                <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbGrowthWeightInput'>Berat Badan (kg)</label>
+                <input class='w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800' id='tbGrowthWeightInput' placeholder='Contoh: 4.2' step='0.01' type='number'/>
+            </div>
+            <div>
+                <label class='block text-xs font-semibold text-slate-500 mb-1' for='tbGrowthHeightInput'>Tinggi Badan (cm)</label>
+                <input class='w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800' id='tbGrowthHeightInput' placeholder='Contoh: 53.5' step='0.1' type='number'/>
+            </div>
+            <div class='space-y-1.5'>
+                <button class='w-full py-2.5 rounded-xl bg-baby-600 hover:bg-baby-700 text-white font-bold text-xs shadow-sm transition' id='tbGrowthSubmitBtn' type='submit'>
+                    Simpan Data
+                </button>
+                <button class='hidden w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs transition' id='tbCancelGrowthEditBtn' type='button'>
+                    Batal Edit
+                </button>
+            </div>
+        </form>
+        <div class='pt-2 border-t border-slate-100 space-y-1.5'>
+            <p class='text-[10px] font-bold text-slate-500 uppercase tracking-wide m-0'>Riwayat Penimbangan</p>
+            <div class='max-h-36 overflow-y-auto space-y-1.5 pr-0.5' id='tbGrowthHistoryList'></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class='fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 no-print' id='tbDeleteModal'>
+    <div class='bg-white rounded-3xl w-full max-w-xs p-5 shadow-xl space-y-4'>
+        <div class='text-center space-y-1'>
+            <h3 class='text-base font-bold text-slate-800 m-0'>Hapus Catatan?</h3>
+            <p class='text-xs text-slate-500 m-0' id='tbDeleteModalDesc'>Catatan ini akan dihapus permanen.</p>
+        </div>
+        <div class='grid grid-cols-2 gap-2.5'>
+            <button class='py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs' id='tbCancelDeleteBtn' type='button'>Batal</button>
+            <button class='py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs' id='tbConfirmDeleteBtn' type='button'>Ya, Hapus</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Detail Riwayat Harian -->
+<div class='fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 no-print' id='tbDayDetailModal'>
+    <div class='bg-white rounded-3xl w-full max-w-sm max-h-[82vh] flex flex-col shadow-xl overflow-hidden'>
+        <div class='flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0'>
+            <div class='min-w-0'>
+                <p class='text-[10px] font-bold text-amber-600 uppercase tracking-wider m-0'>Detail Riwayat Harian</p>
+                <h3 class='text-sm font-extrabold text-slate-800 m-0 truncate' id='tbDayDetailTitle'>--</h3>
+            </div>
+            <button class='text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-100 text-sm font-bold transition' id='tbCloseDayDetailModalBtn' type='button'>&#10005;</button>
+        </div>
+        <div class='flex-1 overflow-y-auto p-4 space-y-4'>
+            <div class='space-y-2'>
+                <div class='flex items-center justify-between'>
+                    <h4 class='text-xs font-bold text-baby-700 m-0 flex items-center gap-1.5'><span>🍼</span> Riwayat Minum</h4>
+                    <span class='text-[10px] font-bold text-baby-700 bg-baby-50 px-2 py-0.5 rounded-full' id='tbDayDetailMilkBadge'>0 kali</span>
+                </div>
+                <div class='space-y-1.5' id='tbDayDetailMilkList'></div>
+            </div>
+            <div class='h-px bg-slate-100'></div>
+            <div class='space-y-2'>
+                <div class='flex items-center justify-between'>
+                    <h4 class='text-xs font-bold text-emerald-700 m-0 flex items-center gap-1.5'><span>🧹</span> Riwayat Ganti Popok</h4>
+                    <span class='text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full' id='tbDayDetailDiaperBadge'>0 kali</span>
+                </div>
+                <div class='space-y-1.5' id='tbDayDetailDiaperList'></div>
+            </div>
+        </div>
+        <div class='px-5 py-3 border-t border-slate-100 bg-slate-50/70 shrink-0'>
+            <button class='w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition' id='tbCloseDayDetailBottomBtn' type='button'>Tutup</button>
+        </div>
+    </div>
+</div>
+
+<div class='hidden p-8 text-slate-800' id='tbPrintReportArea'></div>
+
+    <!-- Toast Notifikasi (Sejajar & di dalam frame aplikasi) -->
+    <div class='fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-50 pointer-events-none hidden no-print flex justify-center' id='tbToastContainer'>
+        <div class='bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg text-center max-w-xs w-fit break-words' id='tbToastMessage'>Berhasil disimpan</div>
+    </div>
+
+<script>
+(function () {
+    const STORAGE_KEY = 'pencatat_minum_ruzain_v1';
+    const DIAPER_STORAGE_KEY = 'pencatat_popok_ruzain_v1';
+    const PROFILE_STORAGE_KEY = 'profil_bayi_ruzain_v1';
+    const GROWTH_STORAGE_KEY = 'tumbuh_kembang_ruzain_v1';
+    const GROWTH_HISTORY_KEY = 'riwayat_tumbuh_kembang_ruzain_v1';
+    const VACCINE_STORAGE_KEY = 'imunisasi_ruzain_v1';
+    const SLEEP_STORAGE_KEY = 'catatan_tidur_ruzain_v1';
+    const SICK_STORAGE_KEY = 'catatan_sakit_ruzain_v1';
+    const SHEETS_URL_KEY = 'timi_baby_sheets_url_v1';
+    const PENDING_SYNC_KEY = 'timi_baby_pending_sync_v1';
+    const DEFAULT_SHEETS_URL = '';
+    const DEFAULT_BABY_NAME = 'Nama Bayi Kamu';
+    const DEFAULT_BABY_BIRTHDATE = getTodayDateStr();
+
+    const VACCINE_SCHEDULE = [
+        { id: 'hb0', age: '0 Bulan', monthsOffset: 0, name: 'Hepatitis B (HB-0)' },
+        { id: 'bcg', age: '1 Bulan', monthsOffset: 1, name: 'BCG & Polio 1' },
+        { id: 'dpt1', age: '2 Bulan', monthsOffset: 2, name: 'DPT-HB-Hib 1, Polio 2, PCV 1, Rotavirus 1' },
+        { id: 'dpt2', age: '3 Bulan', monthsOffset: 3, name: 'DPT-HB-Hib 2, Polio 3' },
+        { id: 'dpt3', age: '4 Bulan', monthsOffset: 4, name: 'DPT-HB-Hib 3, Polio 4, IPV 1, Rotavirus 2' },
+        { id: 'pcv2', age: '4-6 Bulan', monthsOffset: 5, name: 'PCV 2 & Rotavirus 3' },
+        { id: 'flu1', age: '6 Bulan', monthsOffset: 6, name: 'Influenza 1' },
+        { id: 'mr1', age: '9 Bulan', monthsOffset: 9, name: 'Campak-Rubella (MR) 1' },
+        { id: 'pcv3', age: '12 Bulan', monthsOffset: 12, name: 'PCV 3 & Varisela' },
+        { id: 'dpt4', age: '18 Bulan', monthsOffset: 18, name: 'DPT-HB-Hib Lanjutan & MR 2' }
+    ];
+
+    const HARI_FULL_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const BULAN_FULL_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+    const $ = (id) => document.getElementById(id);
+
+    function getTodayDateStr() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function normalizeSheetsUrl(rawUrl) {
+        return String(rawUrl || '').replace(/[\s\u200B-\u200D\uFEFF]/g, '').trim();
+    }
+
+    function parseAppsScriptResponse(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) throw new Error('Respons server kosong');
+        if (trimmed.startsWith('<')) {
+            throw new Error("Akses ditolak. Pastikan Deploy Apps Script disetel ke 'Siapa saja' (Anyone)");
+        }
+        try {
+            return JSON.parse(trimmed);
+        } catch (e) {
+            throw new Error('Respons server bukan JSON yang valid');
+        }
+    }
+
+    const savedSheetsUrl = normalizeSheetsUrl(localStorage.getItem(SHEETS_URL_KEY) || '');
+    let sheetsUrl = savedSheetsUrl || normalizeSheetsUrl(DEFAULT_SHEETS_URL);
+    if (!savedSheetsUrl && sheetsUrl) {
+        try { localStorage.setItem(SHEETS_URL_KEY, sheetsUrl); } catch (e) {}
+    }
+    let babyProfile = loadProfile();
+    let growthData = loadGrowth();
+    let growthHistory = loadRecords(GROWTH_HISTORY_KEY);
+    let vaccineStatus = loadVaccineStatus();
+    let sleepRecords = loadRecords(SLEEP_STORAGE_KEY);
+    let sickRecords = loadRecords(SICK_STORAGE_KEY);
+    let sleepTimerStartedAt = null;
+    let sleepTimerStartTimeStr = '';
+    let allRecords = loadRecords(STORAGE_KEY);
+    let allDiaperRecords = loadRecords(DIAPER_STORAGE_KEY);
+    let selectedDate = getTodayDateStr();
+    let selectedMonth = selectedDate.slice(0, 7);
+    let activeTab = 'home';
+    let historySubTab = 'sleep';
+    let pendingDeleteId = null;
+    let pendingDeleteKind = 'milk';
+    let pendingRestorePayload = null;
+    let isSyncingQueue = false;
+    let toastTimer = null;
+    let dbfTimerInterval = null;
+    let dbfTimerStartedAt = null;
+    let dbfTimerStartTimeStr = '';
+
+    const els = {
+        headerBabyName: $('tbHeaderBabyName'),
+        syncStatusBadge: $('tbSyncStatusBadge'),
+        tabHomeBtn: $('tbTabHomeBtn'),
+        tabMilkBtn: $('tbTabMilkBtn'),
+        tabDiaperBtn: $('tbTabDiaperBtn'),
+        tabHistoryBtn: $('tbTabHistoryBtn'),
+        tabSettingBtn: $('tbTabSettingBtn'),
+        homeTabPanel: $('tbHomeTabPanel'),
+        milkTabPanel: $('tbMilkTabPanel'),
+        diaperTabPanel: $('tbDiaperTabPanel'),
+        historyTabPanel: $('tbHistoryTabPanel'),
+        settingsTabPanel: $('tbSettingsTabPanel'),
+        milkDateBanner: $('tbMilkDateBanner'),
+        milkHistoryHeading: $('tbMilkHistoryHeading'),
+        diaperDateBanner: $('tbDiaperDateBanner'),
+        diaperHistoryHeading: $('tbDiaperHistoryHeading'),
+        homeFullDate: $('tbHomeFullDate'),
+        homeAgeText: $('tbHomeAgeText'),
+        homeCardMilk: $('tbHomeCardMilk'),
+        homeCardDbf: $('tbHomeCardDbf'),
+        homeCardDiaper: $('tbHomeCardDiaper'),
+        homeCardSleep: $('tbHomeCardSleep'),
+        homeTotalMl: $('tbHomeTotalMl'),
+        homeCount: $('tbHomeCount'),
+        homeLastAgo: $('tbHomeLastAgo'),
+        homeDbfCount: $('tbHomeDbfCount'),
+        homeDbfDuration: $('tbHomeDbfDuration'),
+        homeDbfLast: $('tbHomeDbfLast'),
+        homeDiaperTotal: $('tbHomeDiaperTotal'),
+        homeDiaperLastTime: $('tbHomeDiaperLastTime'),
+        homeDiaperLastAgo: $('tbHomeDiaperLastAgo'),
+        homeSleepTotal: $('tbHomeSleepTotal'),
+        homeSleepCount: $('tbHomeSleepCount'),
+        homeSleepLast: $('tbHomeSleepLast'),
+        homeWeightVal: $('tbHomeWeightVal'),
+        homeWeightDiff: $('tbHomeWeightDiff'),
+        homeHeightVal: $('tbHomeHeightVal'),
+        homeHeightDiff: $('tbHomeHeightDiff'),
+        homeGrowthUpdated: $('tbHomeGrowthUpdated'),
+        homeVaccineReminder: $('tbHomeVaccineReminder'),
+        homeRecentList: $('tbHomeRecentList'),
+        openGrowthModalBtn: $('tbOpenGrowthModalBtn'),
+        closeGrowthModalBtn: $('tbCloseGrowthModalBtn'),
+        growthModal: $('tbGrowthModal'),
+        growthForm: $('tbGrowthForm'),
+        growthEditingId: $('tbGrowthEditingId'),
+        growthSubmitBtn: $('tbGrowthSubmitBtn'),
+        cancelGrowthEditBtn: $('tbCancelGrowthEditBtn'),
+        growthWeightInput: $('tbGrowthWeightInput'),
+        growthHeightInput: $('tbGrowthHeightInput'),
+        growthHistoryList: $('tbGrowthHistoryList'),
+        summaryTotalMl: $('tbSummaryTotalMl'),
+        summaryLastTime: $('tbSummaryLastTime'),
+        summaryLastAgo: $('tbSummaryLastAgo'),
+        summaryCount: $('tbSummaryCount'),
+        summaryAvg: $('tbSummaryAvg'),
+        summaryTypeSplit: $('tbSummaryTypeSplit'),
+        formSection: $('tbFormSection'),
+        cancelEditBtn: $('tbCancelEditBtn'),
+        milkForm: $('tbMilkForm'),
+        editingId: $('tbEditingId'),
+        milkTypeInput: $('tbMilkTypeInput'),
+        quickMlSection: $('tbQuickMlSection'),
+        quickMlBtns: document.querySelectorAll('.tb-quick-ml-btn'),
+        amountGroup: $('tbAmountGroup'),
+        amountInput: $('tbAmountInput'),
+        dbfStartGroup: $('tbDbfStartGroup'),
+        dbfStartInput: $('tbDbfStartInput'),
+        dbfTimerBar: $('tbDbfTimerBar'),
+        dbfTimerDot: $('tbDbfTimerDot'),
+        dbfTimerDisplay: $('tbDbfTimerDisplay'),
+        dbfTimerToggleBtn: $('tbDbfTimerToggleBtn'),
+        timeInputLabel: $('tbTimeInputLabel'),
+        timeInput: $('tbTimeInput'),
+        milkTypeBtns: document.querySelectorAll('.tb-milk-type-btn'),
+        noteInput: $('tbNoteInput'),
+        milkComparisonGrid: $('tbMilkComparisonGrid'),
+        historyList: $('tbHistoryList'),
+        historyBadgeCount: $('tbHistoryBadgeCount'),
+        emptyState: $('tbEmptyState'),
+        diaperTotalCount: $('tbDiaperTotalCount'),
+        diaperLastTime: $('tbDiaperLastTime'),
+        diaperLastAgo: $('tbDiaperLastAgo'),
+        diaperPeeCount: $('tbDiaperPeeCount'),
+        diaperPoopCount: $('tbDiaperPoopCount'),
+        diaperBothCount: $('tbDiaperBothCount'),
+        diaperFormSection: $('tbDiaperFormSection'),
+        cancelDiaperEditBtn: $('tbCancelDiaperEditBtn'),
+        diaperForm: $('tbDiaperForm'),
+        diaperEditingId: $('tbDiaperEditingId'),
+        diaperTypeInput: $('tbDiaperTypeInput'),
+        diaperTypeBtns: document.querySelectorAll('.tb-diaper-type-btn'),
+        diaperTimeInput: $('tbDiaperTimeInput'),
+        diaperNoteInput: $('tbDiaperNoteInput'),
+        diaperComparisonGrid: $('tbDiaperComparisonGrid'),
+        diaperHistoryList: $('tbDiaperHistoryList'),
+        diaperHistoryBadgeCount: $('tbDiaperHistoryBadgeCount'),
+        diaperEmptyState: $('tbDiaperEmptyState'),
+        prevMonthBtn: $('tbPrevMonthBtn'),
+        nextMonthBtn: $('tbNextMonthBtn'),
+        historyMonthLabel: $('tbHistoryMonthLabel'),
+        monthlyHistoryList: $('tbMonthlyHistoryList'),
+        historySubSummaryBtn: $('tbHistorySubSummaryBtn'),
+        historySubVaccineBtn: $('tbHistorySubVaccineBtn'),
+        historySubNotesBtn: $('tbHistorySubNotesBtn'),
+        historySubSleepBtn: $('tbHistorySubSleepBtn'),
+        historySummaryPane: $('tbHistorySummaryPane'),
+        historyVaccinePane: $('tbHistoryVaccinePane'),
+        historyNotesPane: $('tbHistoryNotesPane'),
+        historySleepPane: $('tbHistorySleepPane'),
+        sickCountBadge: $('tbSickCountBadge'),
+        sickForm: $('tbSickForm'),
+        sickEditingId: $('tbSickEditingId'),
+        sickDateInput: $('tbSickDateInput'),
+        sickTempInput: $('tbSickTempInput'),
+        sickSymptomInput: $('tbSickSymptomInput'),
+        sickMedicineInput: $('tbSickMedicineInput'),
+        sickNoteInput: $('tbSickNoteInput'),
+        sickSubmitBtn: $('tbSickSubmitBtn'),
+        cancelSickEditBtn: $('tbCancelSickEditBtn'),
+        sickHistoryList: $('tbSickHistoryList'),
+        sleepTotalToday: $('tbSleepTotalToday'),
+        sleepCountToday: $('tbSleepCountToday'),
+        sleepForm: $('tbSleepForm'),
+        sleepEditingId: $('tbSleepEditingId'),
+        sleepStartInput: $('tbSleepStartInput'),
+        sleepEndInput: $('tbSleepEndInput'),
+        sleepNoteInput: $('tbSleepNoteInput'),
+        sleepTimerBtn: $('tbSleepTimerBtn'),
+        sleepSubmitBtn: $('tbSleepSubmitBtn'),
+        cancelSleepEditBtn: $('tbCancelSleepEditBtn'),
+        sleepHistoryList: $('tbSleepHistoryList'),
+        vaccineProgressBadge: $('tbVaccineProgressBadge'),
+        vaccineList: $('tbVaccineList'),
+        printReportArea: $('tbPrintReportArea'),
+        deleteModal: $('tbDeleteModal'),
+        deleteModalDesc: $('tbDeleteModalDesc'),
+        cancelDeleteBtn: $('tbCancelDeleteBtn'),
+        confirmDeleteBtn: $('tbConfirmDeleteBtn'),
+        dayDetailModal: $('tbDayDetailModal'),
+        dayDetailTitle: $('tbDayDetailTitle'),
+        closeDayDetailModalBtn: $('tbCloseDayDetailModalBtn'),
+        closeDayDetailBottomBtn: $('tbCloseDayDetailBottomBtn'),
+        dayDetailMilkBadge: $('tbDayDetailMilkBadge'),
+        dayDetailMilkList: $('tbDayDetailMilkList'),
+        dayDetailDiaperBadge: $('tbDayDetailDiaperBadge'),
+        dayDetailDiaperList: $('tbDayDetailDiaperList'),
+        sheetsUrlForm: $('tbSheetsUrlForm'),
+        sheetsUrlInput: $('tbSheetsUrlInput'),
+        pullSheetsBtn: $('tbPullSheetsBtn'),
+        pushSheetsBtn: $('tbPushSheetsBtn'),
+        profileForm: $('tbProfileForm'),
+        profileNameInput: $('tbProfileNameInput'),
+        profileBirthdateInput: $('tbProfileBirthdateInput'),
+        profileBirthWeightInput: $('tbProfileBirthWeightInput'),
+        profileBirthLengthInput: $('tbProfileBirthLengthInput'),
+        backupDataBtn: $('tbBackupDataBtn'),
+        restoreFileInput: $('tbRestoreFileInput'),
+        resetLocalDataBtn: $('tbResetLocalDataBtn'),
+        toastContainer: $('tbToastContainer'),
+        toastMessage: $('tbToastMessage')
+    };
+
+    function getCurrentTimeStr() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+    function formatIndoDateFull(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return `${HARI_FULL_ID[dt.getDay()]}, ${d} ${BULAN_FULL_ID[dt.getMonth()]} ${y}`;
+    }
+    function formatShortDate(dateStr) {
+        const [, m, d] = dateStr.split('-').map(Number);
+        return `${d} ${BULAN_ID[m - 1]}`;
+    }
+    function shiftDate(dateStr, deltaDays) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d + deltaDays);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function shiftMonth(monthStr, delta) {
+        const [y, m] = monthStr.split('-').map(Number);
+        const dt = new Date(y, m - 1 + delta, 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    }
+    function formatMonthLabel(monthStr) {
+        const [y, m] = monthStr.split('-').map(Number);
+        return `${BULAN_FULL_ID[m - 1]} ${y}`;
+    }
+    function addMonthsToDateStr(dateStr, months) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1 + months, d);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+    function diffDaysFromToday(dateStr) {
+        const [ty, tm, td] = getTodayDateStr().split('-').map(Number);
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return Math.round((new Date(y, m - 1, d) - new Date(ty, tm - 1, td)) / 86400000);
+    }
+    function getVaccineScheduledDate(item) {
+        return addMonthsToDateStr(babyProfile.birthdate || DEFAULT_BABY_BIRTHDATE, item.monthsOffset || 0);
+    }
+    function calculateBabyAge(dateStr) {
+        const [by, bm, bd] = (babyProfile.birthdate || DEFAULT_BABY_BIRTHDATE).split('-').map(Number);
+        const [cy, cm, cd] = dateStr.split('-').map(Number);
+        const diffDays = Math.floor((new Date(cy, cm - 1, cd) - new Date(by, bm - 1, bd)) / 86400000);
+        if (diffDays < 0) return 'Belum lahir';
+        if (diffDays === 0) return '0 Hari';
+        if (diffDays < 30) return `${diffDays} Hari`;
+        const months = Math.floor(diffDays / 30);
+        const remDays = diffDays % 30;
+        return remDays === 0 ? `${months} Bulan` : `${months} bln ${remDays} Hari`;
+    }
+    function timeToMinutes(t) {
+        const [h, m] = String(t || '00:00').split(':').map(Number);
+        return h * 60 + m;
+    }
+    function formatDuration(min) {
+        if (min < 0) return '';
+        if (min === 0) return 'Waktu sama';
+        const h = Math.floor(min / 60), m = min % 60;
+        if (h === 0) return `${m} menit`;
+        if (m === 0) return `${h} jam`;
+        return `${h} jam ${m} mnt`;
+    }
+    function escapeHtml(txt) {
+        const div = document.createElement('div');
+        div.textContent = txt;
+        return div.innerHTML;
+    }
+    function loadProfile() {
+        try {
+            const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+            if (raw) {
+                const p = JSON.parse(raw);
+                return {
+                    name: (p.name || DEFAULT_BABY_NAME).trim(),
+                    birthdate: p.birthdate || DEFAULT_BABY_BIRTHDATE,
+                    birthWeight: p.birthWeight != null ? String(p.birthWeight) : '',
+                    birthLength: p.birthLength != null ? String(p.birthLength) : ''
+                };
+            }
+        } catch (e) {}
+        return { name: DEFAULT_BABY_NAME, birthdate: DEFAULT_BABY_BIRTHDATE, birthWeight: '', birthLength: '' };
+    }
+    function saveProfile(skipPush) {
+        try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(babyProfile)); } catch (e) {}
+        if (!skipPush) pushToSheets(true);
+    }
+    function loadGrowth() {
+        try {
+            const raw = localStorage.getItem(GROWTH_STORAGE_KEY);
+            if (raw) {
+                const g = JSON.parse(raw);
+                return {
+                    weight: g.weight != null ? String(g.weight) : '',
+                    height: g.height != null ? String(g.height) : '',
+                    updatedAt: g.updatedAt ? String(g.updatedAt) : ''
+                };
+            }
+        } catch (e) {}
+        return { weight: '', height: '', updatedAt: '' };
+    }
+    function saveGrowth(skipPush) {
+        try { localStorage.setItem(GROWTH_STORAGE_KEY, JSON.stringify(growthData)); } catch (e) {}
+        if (!skipPush) pushToSheets(true);
+    }
+    function loadVaccineStatus() {
+        try { return JSON.parse(localStorage.getItem(VACCINE_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function saveVaccineStatus(skipPush) {
+        try { localStorage.setItem(VACCINE_STORAGE_KEY, JSON.stringify(vaccineStatus)); } catch (e) {}
+        if (!skipPush) pushToSheets(true);
+    }
+    function loadRecords(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+    }
+    function saveRecords(key, data, skipPush) {
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        if (!skipPush) pushToSheets(true);
+    }
+    function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastContainer.classList.remove('hidden');
+        els.toastMessage.classList.remove('tb-toast-anim');
+        void els.toastMessage.offsetWidth;
+        els.toastMessage.classList.add('tb-toast-anim');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toastContainer.classList.add('hidden'), 2500);
+    }
+    function hasPendingSync() {
+        try { return localStorage.getItem(PENDING_SYNC_KEY) === '1'; } catch (e) { return false; }
+    }
+    function setPendingSync(flag) {
+        try {
+            if (flag) localStorage.setItem(PENDING_SYNC_KEY, '1');
+            else localStorage.removeItem(PENDING_SYNC_KEY);
+        } catch (e) {}
+    }
+    function setSyncBadge(state, text) {
+        const hasPending = hasPendingSync();
+        const finalState = (state === 'offline' || state === 'error') && hasPending ? 'pending' : state;
+        const finalText = (state === 'offline' || state === 'error') && hasPending ? 'Pending' : text;
+        const styles = {
+            offline: 'bg-slate-50 text-slate-400 border-slate-200',
+            pending: 'bg-amber-50 text-amber-700 border-amber-300',
+            syncing: 'bg-amber-50 text-amber-600 border-amber-200',
+            ok: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            error: 'bg-rose-50 text-rose-600 border-rose-200'
+        };
+        els.syncStatusBadge.className = `text-[10px] font-bold px-2.5 py-1 rounded-full border transition shrink-0 ${styles[finalState] || styles.offline}`;
+        els.syncStatusBadge.textContent = finalText;
+    }
+    function isPlainObject(val) {
+        return val !== null && typeof val === 'object' && !Array.isArray(val);
+    }
+    function validateRestorePayload(raw) {
+        if (!isPlainObject(raw)) return { ok: false, error: 'Format JSON harus berupa objek' };
+        const keys = ['babyProfile', 'growthData', 'growthHistory', 'vaccineStatus', 'sleepRecords', 'sickRecords', 'catatanSakit', 'milkRecords', 'diaperRecords'];
+        if (!keys.some(k => Object.prototype.hasOwnProperty.call(raw, k))) {
+            return { ok: false, error: 'File JSON tidak memiliki data Timi Baby' };
+        }
+        return { ok: true };
+    }
+    function openConfirmModal(title, desc, onConfirm) {
+        pendingDeleteId = '__CUSTOM_CONFIRM__';
+        pendingDeleteKind = onConfirm;
+        const heading = els.deleteModal.querySelector('h3');
+        if (heading) heading.textContent = title;
+        els.deleteModalDesc.textContent = desc;
+        els.confirmDeleteBtn.textContent = 'Ya, Lanjutkan';
+        els.deleteModal.classList.remove('hidden');
+        els.deleteModal.classList.add('flex');
+    }
+    function closeConfirmModal() {
+        pendingDeleteId = null;
+        pendingDeleteKind = 'milk';
+        pendingRestorePayload = null;
+        const heading = els.deleteModal.querySelector('h3');
+        if (heading) heading.textContent = 'Hapus Catatan?';
+        els.confirmDeleteBtn.textContent = 'Ya, Hapus';
+        els.deleteModal.classList.add('hidden');
+        els.deleteModal.classList.remove('flex');
+    }
+
+    async function pullFromSheets(silent) {
+        sheetsUrl = normalizeSheetsUrl(sheetsUrl);
+        if (!sheetsUrl) {
+            setSyncBadge('offline', 'Lokal');
+            if (!silent) showToast('Masukkan Web App URL di Setting dulu');
+            return;
+        }
+        if (sheetsUrl.includes('/dev')) {
+            setSyncBadge('error', 'URL /dev');
+            if (!silent) showToast('Gunakan URL deployment yang berakhiran /exec, bukan /dev');
+            return;
+        }
+        setSyncBadge('syncing', 'Memuat...');
+        try {
+            const res = await fetch(sheetsUrl + (sheetsUrl.includes('?') ? '&' : '?') + 't=' + Date.now(), {
+                method: 'GET',
+                redirect: 'follow',
+                cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            const data = parseAppsScriptResponse(text);
+            if (!data || data.status !== 'ok') throw new Error(data && data.message ? data.message : 'Respons tidak valid');
+            const src = (data.data && typeof data.data === 'object') ? data.data : data;
+            const incomingProfile = src.babyProfile || src.profile || null;
+            const incomingGrowth = src.growthData || src.growth || null;
+            const incomingMilk = Array.isArray(src.milkRecords) ? src.milkRecords : (Array.isArray(src.feed) ? src.feed : null);
+            const incomingDiaper = Array.isArray(src.diaperRecords) ? src.diaperRecords : (Array.isArray(src.diaper) ? src.diaper : null);
+            const incomingSleep = Array.isArray(src.sleepRecords) ? src.sleepRecords : (Array.isArray(src.sleep) ? src.sleep : null);
+            const incomingSick = Array.isArray(src.sickRecords) ? src.sickRecords : (Array.isArray(src.catatanSakit) ? src.catatanSakit : (Array.isArray(src.sick) ? src.sick : null));
+            const incomingGrowthHist = Array.isArray(src.growthHistory) ? src.growthHistory : null;
+            const incomingVaccine = (src.vaccineStatus && typeof src.vaccineStatus === 'object') ? src.vaccineStatus : null;
+
+            if (incomingProfile && (incomingProfile.name || incomingProfile.nama)) {
+                const pName = incomingProfile.name || incomingProfile.nama;
+                const pBirth = incomingProfile.birthdate || incomingProfile.tglLahir || DEFAULT_BABY_BIRTHDATE;
+                const pBw = incomingProfile.birthWeight !== undefined ? incomingProfile.birthWeight : incomingProfile.bbLahir;
+                const pBl = incomingProfile.birthLength !== undefined ? incomingProfile.birthLength : incomingProfile.tbLahir;
+                babyProfile = {
+                    name: String(pName).trim(),
+                    birthdate: pBirth,
+                    birthWeight: pBw != null ? String(pBw) : (babyProfile.birthWeight || ''),
+                    birthLength: pBl != null ? String(pBl) : (babyProfile.birthLength || '')
+                };
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(babyProfile));
+            }
+            if (incomingGrowth && typeof incomingGrowth === 'object') {
+                const gW = incomingGrowth.weight !== undefined ? incomingGrowth.weight : incomingGrowth.bbKg;
+                const gH = incomingGrowth.height !== undefined ? incomingGrowth.height : incomingGrowth.tbCm;
+                growthData = {
+                    weight: gW != null ? String(gW) : (growthData.weight || ''),
+                    height: gH != null ? String(gH) : (growthData.height || ''),
+                    updatedAt: incomingGrowth.updatedAt ? String(incomingGrowth.updatedAt) : (growthData.updatedAt || '')
+                };
+                localStorage.setItem(GROWTH_STORAGE_KEY, JSON.stringify(growthData));
+            }
+            if (incomingMilk) { allRecords = incomingMilk; localStorage.setItem(STORAGE_KEY, JSON.stringify(allRecords)); }
+            if (incomingDiaper) { allDiaperRecords = incomingDiaper; localStorage.setItem(DIAPER_STORAGE_KEY, JSON.stringify(allDiaperRecords)); }
+            if (incomingGrowthHist) { growthHistory = incomingGrowthHist; localStorage.setItem(GROWTH_HISTORY_KEY, JSON.stringify(growthHistory)); }
+            if (incomingVaccine) { vaccineStatus = incomingVaccine; localStorage.setItem(VACCINE_STORAGE_KEY, JSON.stringify(vaccineStatus)); }
+            if (incomingSleep) { sleepRecords = incomingSleep; localStorage.setItem(SLEEP_STORAGE_KEY, JSON.stringify(sleepRecords)); }
+            if (incomingSick) { sickRecords = incomingSick; localStorage.setItem(SICK_STORAGE_KEY, JSON.stringify(sickRecords)); }
+            render();
+            setSyncBadge('ok', 'Online');
+            if (!silent) showToast('Data tersinkron dari Google Sheets');
+        } catch (e) {
+            setSyncBadge('error', 'Offline');
+            if (!silent) showToast('Gagal tarik data: ' + e.message);
+        }
+    }
+
+    async function pushToSheets(silent) {
+        sheetsUrl = normalizeSheetsUrl(sheetsUrl);
+        if (!sheetsUrl) {
+            setPendingSync(true);
+            if (!silent) showToast('Masukkan Web App URL di Setting dulu');
+            return;
+        }
+        if (sheetsUrl.includes('/dev')) {
+            setPendingSync(true);
+            setSyncBadge('error', 'URL /dev');
+            if (!silent) showToast('Gunakan URL deployment yang berakhiran /exec, bukan /dev');
+            return;
+        }
+        if (isSyncingQueue) return;
+        isSyncingQueue = true;
+        setSyncBadge('syncing', 'Simpan...');
+        try {
+            const res = await fetch(sheetsUrl, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    babyProfile,
+                    growthData,
+                    growthHistory,
+                    vaccineStatus,
+                    sleepRecords,
+                    sickRecords,
+                    catatanSakit: sickRecords,
+                    milkRecords: allRecords,
+                    diaperRecords: allDiaperRecords
+                })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            const data = parseAppsScriptResponse(text);
+            if (!data || data.status !== 'ok') throw new Error(data && data.message ? data.message : 'Respons tidak valid');
+            setPendingSync(false);
+            setSyncBadge('ok', 'Online');
+            if (!silent) showToast('Semua data terkirim ke Google Sheets');
+        } catch (e) {
+            setPendingSync(true);
+            setSyncBadge('error', 'Pending');
+            if (!silent) showToast('Gagal kirim data (masuk antrean): ' + e.message);
+        } finally {
+            isSyncingQueue = false;
+        }
+    }
+
+    async function flushPendingSync(silent) {
+        if (!sheetsUrl || !hasPendingSync()) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        await pushToSheets(silent);
+    }
+
+    const NAV_OFF_CLS = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-50/60';
+    const NAV_ON_BASE = 'flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition focus:outline-none outline-none bg-slate-100/80 ';
+
+    function switchTab(tab) {
+        activeTab = tab;
+        els.homeTabPanel.classList.toggle('hidden', tab !== 'home');
+        els.milkTabPanel.classList.toggle('hidden', tab !== 'milk');
+        els.diaperTabPanel.classList.toggle('hidden', tab !== 'diaper');
+        els.historyTabPanel.classList.toggle('hidden', tab !== 'history');
+        els.settingsTabPanel.classList.add('hidden');
+
+        els.tabHomeBtn.className = tab === 'home' ? NAV_ON_BASE + 'text-violet-600' : NAV_OFF_CLS;
+        els.tabMilkBtn.className = tab === 'milk' ? NAV_ON_BASE + 'text-baby-600' : NAV_OFF_CLS;
+        els.tabDiaperBtn.className = tab === 'diaper' ? NAV_ON_BASE + 'text-emerald-600' : NAV_OFF_CLS;
+        els.tabHistoryBtn.className = tab === 'history' ? NAV_ON_BASE + 'text-amber-600' : NAV_OFF_CLS;
+        els.tabSettingBtn.className = NAV_OFF_CLS;
+
+        if (tab === 'history') {
+            selectedMonth = selectedDate.slice(0, 7);
+            renderMonthlyHistory();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSettingsPanel() {
+        els.sheetsUrlInput.value = sheetsUrl;
+        els.profileNameInput.value = babyProfile.name || DEFAULT_BABY_NAME;
+        els.profileBirthdateInput.value = babyProfile.birthdate || DEFAULT_BABY_BIRTHDATE;
+        els.profileBirthWeightInput.value = babyProfile.birthWeight || '';
+        els.profileBirthLengthInput.value = babyProfile.birthLength || '';
+        els.homeTabPanel.classList.add('hidden');
+        els.milkTabPanel.classList.add('hidden');
+        els.diaperTabPanel.classList.add('hidden');
+        els.historyTabPanel.classList.add('hidden');
+        els.settingsTabPanel.classList.remove('hidden');
+
+        els.tabHomeBtn.className = NAV_OFF_CLS;
+        els.tabMilkBtn.className = NAV_OFF_CLS;
+        els.tabDiaperBtn.className = NAV_OFF_CLS;
+        els.tabHistoryBtn.className = NAV_OFF_CLS;
+        els.tabSettingBtn.className = NAV_ON_BASE + 'text-sky-600';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMilkType(type) {
+        els.milkTypeInput.value = type;
+        const activeClasses = {
+            ASI: 'tb-milk-type-btn rounded-lg text-xs font-bold transition bg-white text-baby-700 shadow-sm',
+            Sufor: 'tb-milk-type-btn rounded-lg text-xs font-bold transition bg-white text-amber-700 shadow-sm',
+            DBF: 'tb-milk-type-btn rounded-lg text-xs font-bold transition bg-white text-rose-700 shadow-sm'
+        };
+        els.milkTypeBtns.forEach(btn => {
+            btn.className = btn.dataset.type === type ? (activeClasses[type] || activeClasses.ASI) : 'tb-milk-type-btn rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-700';
+        });
+        const isDbf = type === 'DBF';
+        els.quickMlSection.classList.toggle('hidden', isDbf);
+        els.amountGroup.classList.toggle('hidden', isDbf);
+        els.dbfStartGroup.classList.toggle('hidden', !isDbf);
+        els.dbfTimerBar.classList.toggle('hidden', !isDbf);
+        els.amountInput.required = !isDbf;
+        if (els.dbfStartInput) {
+            els.dbfStartInput.required = isDbf;
+            if (isDbf && !els.dbfStartInput.value) els.dbfStartInput.value = getCurrentTimeStr();
+        }
+        els.timeInputLabel.textContent = isDbf ? 'Jam Selesai' : 'Jam Minum';
+    }
+    function getDbfDurationMinutes(startTime, endTime) {
+        let diff = timeToMinutes(endTime) - timeToMinutes(startTime);
+        if (diff < 0) diff += 1440;
+        return diff;
+    }
+    function setDiaperType(type) {
+        els.diaperTypeInput.value = type;
+        els.diaperTypeBtns.forEach(btn => {
+            btn.className = btn.dataset.diaperType === type
+                ? 'tb-diaper-type-btn py-3 px-2 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 font-bold text-xs'
+                : 'tb-diaper-type-btn py-3 px-2 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs';
+        });
+    }
+
+    function renderDateContextBanners() {
+        const todayStr = getTodayDateStr();
+        const isPast = selectedDate < todayStr;
+        const isFuture = selectedDate > todayStr;
+        const isNotToday = selectedDate !== todayStr;
+        const dateFull = formatIndoDateFull(selectedDate);
+        const dateShort = `${formatShortDate(selectedDate)} ${selectedDate.split('-')[0]}`;
+
+        const milkEditing = !!els.editingId.value;
+        const diaperEditing = !!els.diaperEditingId.value;
+
+        function buildBanner(bannerEl, isEditing, accentBtnCls) {
+            if (!bannerEl) return;
+            if (!isNotToday && !isEditing) {
+                bannerEl.classList.add('hidden');
+                bannerEl.innerHTML = '';
+                return;
+            }
+            const tagText = isPast ? 'Tanggal lewat' : (isFuture ? 'Tanggal depan' : 'Hari ini');
+            const bannerCls = isPast
+                ? 'bg-amber-50 border-amber-300 text-amber-900'
+                : (isFuture ? 'bg-sky-50 border-sky-300 text-sky-900' : 'bg-indigo-50 border-indigo-200 text-indigo-900');
+            const badgeCls = isPast
+                ? 'bg-amber-200/80 text-amber-900'
+                : (isFuture ? 'bg-sky-200/80 text-sky-900' : 'bg-indigo-200/80 text-indigo-900');
+            const prefix = isEditing ? 'Mengedit riwayat' : 'Melihat riwayat';
+
+            bannerEl.className = `rounded-2xl px-3.5 py-2.5 border flex items-center justify-between gap-2 ${bannerCls}`;
+            bannerEl.innerHTML = `
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls}">${escapeHtml(tagText)}</span>
+                        <span class="text-[10px] font-bold opacity-80">${escapeHtml(prefix)}</span>
+                    </div>
+                    <p class="text-xs font-extrabold m-0 mt-1 truncate">${escapeHtml(dateFull)}</p>
+                </div>
+                ${isNotToday ? `<button type="button" data-reset-today="1" class="px-2.5 py-1.5 rounded-xl bg-white text-[11px] font-bold border border-black/10 shadow-2xs transition active:scale-95 shrink-0 ${accentBtnCls}">Hari Ini</button>` : ''}
+            `;
+        }
+
+        buildBanner(els.milkDateBanner, milkEditing, 'text-baby-700 hover:bg-baby-50');
+        buildBanner(els.diaperDateBanner, diaperEditing, 'text-emerald-700 hover:bg-emerald-50');
+
+        if (els.milkHistoryHeading) {
+            els.milkHistoryHeading.textContent = isNotToday ? `Riwayat Jam Minum • ${dateShort}` : 'Riwayat Jam Minum';
+        }
+        if (els.diaperHistoryHeading) {
+            els.diaperHistoryHeading.textContent = isNotToday ? `Riwayat Ganti Popok • ${dateShort}` : 'Riwayat Ganti Popok';
+        }
+    }
+
+    function setHistorySubTab(sub) {
+        historySubTab = sub;
+        const panes = [
+            ['summary', els.historySummaryPane],
+            ['vaccine', els.historyVaccinePane],
+            ['notes', els.historyNotesPane],
+            ['sleep', els.historySleepPane]
+        ];
+        panes.forEach(([key, el]) => {
+            const show = key === sub;
+            el.classList.toggle('hidden', !show);
+            el.style.display = show ? 'block' : 'none';
+        });
+        const active = 'py-1.5 px-1 rounded-lg text-[10px] font-bold transition bg-white text-orange-600 shadow-xs truncate';
+        const idle = 'py-1.5 px-1 rounded-lg text-[10px] font-bold transition text-slate-500 hover:text-orange-600 truncate';
+        els.historySubSleepBtn.className = sub === 'sleep' ? active : idle;
+        els.historySubVaccineBtn.className = sub === 'vaccine' ? active : idle;
+        els.historySubNotesBtn.className = sub === 'notes' ? active : idle;
+        els.historySubSummaryBtn.className = sub === 'summary' ? active : idle;
+        if (sub === 'vaccine') renderVaccineList();
+        if (sub === 'notes') renderSickList();
+        if (sub === 'sleep') renderSleepList();
+    }
+
+    function resetSickFormState() {
+        els.sickEditingId.value = '';
+        els.sickDateInput.value = getTodayDateStr();
+        els.sickTempInput.value = '';
+        els.sickSymptomInput.value = '';
+        els.sickMedicineInput.value = '';
+        els.sickNoteInput.value = '';
+        els.sickSubmitBtn.textContent = 'Simpan Riwayat Sakit';
+        els.cancelSickEditBtn.classList.add('hidden');
+    }
+
+    function renderSickList() {
+        const sorted = [...sickRecords].sort((a, b) => {
+            const cmp = String(b.date || '').localeCompare(String(a.date || ''));
+            if (cmp !== 0) return cmp;
+            return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+        });
+        els.sickCountBadge.textContent = `${sorted.length} catatan`;
+        if (!sorted.length) {
+            els.sickHistoryList.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-4 m-0 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Belum ada riwayat sakit yang dicatat. Semoga si Kecil selalu sehat! &#10084;&#65039;</p>';
+            return;
+        }
+        els.sickHistoryList.innerHTML = sorted.map(rec => {
+            const tempVal = rec.temp !== undefined && rec.temp !== null && String(rec.temp).trim() !== '' ? parseFloat(rec.temp) : NaN;
+            const hasTemp = !isNaN(tempVal);
+            const isFever = hasTemp && tempVal >= 37.5;
+            const tempBadge = hasTemp
+                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isFever ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${tempVal.toFixed(1)}°C</span>`
+                : '';
+            const dateLabel = rec.date ? `${formatShortDate(rec.date)} ${rec.date.split('-')[0]}` : '--';
+            return `<div class="p-3 rounded-2xl bg-white border border-slate-200/80 space-y-1.5">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex items-center flex-wrap gap-1.5">
+                            <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${escapeHtml(dateLabel)}</span>
+                            ${tempBadge}
+                        </div>
+                        <p class="text-xs font-extrabold text-slate-800 m-0 break-words">${escapeHtml(rec.symptom || '')}</p>
+                        ${rec.medicine ? `<p class="text-[11px] text-slate-600 m-0 break-words"><span class="font-bold text-slate-700">Obat/Tindakan:</span> ${escapeHtml(rec.medicine)}</p>` : ''}
+                        ${rec.note ? `<p class="text-[11px] text-slate-500 m-0 break-words italic">“${escapeHtml(rec.note)}”</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-0.5 shrink-0">
+                        <button type="button" data-edit-sick="${escapeHtml(rec.id)}" aria-label="Edit riwayat sakit" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        </button>
+                        <button type="button" data-del-sick="${escapeHtml(rec.id)}" aria-label="Hapus riwayat sakit" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function renderMonthlyHistory() {
+        els.historyMonthLabel.textContent = formatMonthLabel(selectedMonth);
+        const [y, m] = selectedMonth.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const todayStr = getTodayDateStr();
+        const monthMilk = allRecords.filter(r => r.date && String(r.date).startsWith(selectedMonth));
+        const monthDiaper = allDiaperRecords.filter(r => r.date && String(r.date).startsWith(selectedMonth));
+
+        const rows = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const dayMilk = monthMilk.filter(r => r.date === dateStr);
+            const dayDiaper = monthDiaper.filter(r => r.date === dateStr);
+            const milkMl = dayMilk.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const isToday = dateStr === todayStr;
+            rows.push(`<tr data-date="${dateStr}" class="tb-history-row ${isToday ? 'bg-amber-50/70' : 'bg-white'}">
+                <td class="px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${d} ${BULAN_ID[m - 1]} ${y}</td>
+                <td class="px-2 py-2 text-center font-extrabold text-baby-700">${dayMilk.length ? milkMl.toLocaleString('id-ID') + ' mL' : '-'}</td>
+                <td class="px-2 py-2 text-center font-extrabold text-emerald-700">${dayDiaper.length ? dayDiaper.length + ' kali' : '-'}</td>
+                <td class="px-3 py-2 text-center">
+                    <div class="inline-flex items-center justify-center gap-1">
+                        <button type="button" data-view-date="${dateStr}" aria-label="Lihat detail ${dateStr}" title="Lihat detail" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200 transition active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                        <button type="button" data-edit-date="${dateStr}" aria-label="Edit tanggal ${dateStr}" title="Edit tanggal" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 transition active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        </button>
+                    </div>
+                </td>
+            </tr>`);
+        }
+        els.monthlyHistoryList.innerHTML = rows.join('');
+        renderVaccineList();
+        renderSickList();
+        renderSleepList();
+    }
+
+    function renderVaccineList() {
+        const doneCount = VACCINE_SCHEDULE.filter(v => !!vaccineStatus[v.id]).length;
+        els.vaccineProgressBadge.textContent = `${doneCount} / ${VACCINE_SCHEDULE.length} selesai`;
+        els.vaccineList.innerHTML = VACCINE_SCHEDULE.map(item => {
+            const checked = !!vaccineStatus[item.id];
+            const schedDate = getVaccineScheduledDate(item);
+            const diff = diffDaysFromToday(schedDate);
+            const statusBadge = checked
+                ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Selesai</span>'
+                : diff < 0
+                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Terlewat ${Math.abs(diff)} hr</span>`
+                    : diff === 0
+                        ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Hari ini!</span>'
+                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-100">${diff} hari lagi</span>`;
+            return `<label class="flex items-start gap-3 p-3 rounded-2xl border transition cursor-pointer ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-white border-slate-200/80 hover:border-amber-200'}">
+                <input type="checkbox" data-vaccine-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-emerald-600 shrink-0" />
+                <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs font-extrabold ${checked ? 'text-emerald-800 line-through' : 'text-slate-800'}">${escapeHtml(item.name)}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-[10px] font-semibold text-slate-500 m-0">Usia ${escapeHtml(item.age)} &bull; Jadwal: ${escapeHtml(formatShortDate(schedDate))} ${schedDate.split('-')[0]}</p>
+                </div>
+            </label>`;
+        }).join('');
+        renderHomeVaccineReminder();
+    }
+
+    function renderHomeVaccineReminder() {
+        const upcoming = VACCINE_SCHEDULE.find(v => !vaccineStatus[v.id]);
+        if (!upcoming) {
+            els.homeVaccineReminder.classList.add('hidden');
+            els.homeVaccineReminder.innerHTML = '';
+            return;
+        }
+        const schedDate = getVaccineScheduledDate(upcoming);
+        const diff = diffDaysFromToday(schedDate);
+        if (diff > 3) {
+            els.homeVaccineReminder.classList.add('hidden');
+            els.homeVaccineReminder.innerHTML = '';
+            return;
+        }
+        const wrapCls = diff < 0
+            ? 'bg-rose-50 border-rose-200 text-rose-800'
+            : diff === 0
+                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                : 'bg-indigo-50 border-indigo-200 text-indigo-800';
+        const statusTxt = diff < 0
+            ? `Terlewat ${Math.abs(diff)} hari`
+            : diff === 0
+                ? 'Jadwal hari ini!'
+                : `${diff} hari lagi`;
+        els.homeVaccineReminder.className = `rounded-3xl p-3.5 border flex items-center justify-between gap-3 ${wrapCls}`;
+        els.homeVaccineReminder.innerHTML = `
+            <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider opacity-80 m-0">Pengingat Imunisasi &bull; ${escapeHtml(statusTxt)}</p>
+                <p class="text-xs font-extrabold truncate m-0 mt-0.5">${escapeHtml(upcoming.name)}</p>
+                <p class="text-[10px] font-semibold opacity-80 m-0 mt-0.5">Usia ${escapeHtml(upcoming.age)} (${escapeHtml(formatShortDate(schedDate))} ${schedDate.split('-')[0]})</p>
+            </div>
+            <button type="button" id="tbGoToVaccineBtn" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-[11px] font-bold shadow-xs transition shrink-0">Lihat</button>
+        `;
+        const goBtn = $('tbGoToVaccineBtn');
+        if (goBtn) goBtn.addEventListener('click', () => { switchTab('history'); setHistorySubTab('vaccine'); });
+    }
+
+    function resetGrowthFormState() {
+        if (els.growthEditingId) els.growthEditingId.value = '';
+        if (els.growthWeightInput) els.growthWeightInput.value = growthData.weight || '';
+        if (els.growthHeightInput) els.growthHeightInput.value = growthData.height || '';
+        if (els.growthSubmitBtn) els.growthSubmitBtn.textContent = 'Simpan Data';
+        if (els.cancelGrowthEditBtn) els.cancelGrowthEditBtn.classList.add('hidden');
+    }
+
+    function syncLatestGrowthFromHistory() {
+        if (!growthHistory.length) {
+            growthData = { weight: '', height: '', updatedAt: '' };
+            return;
+        }
+        const sorted = [...growthHistory].sort((a, b) => {
+            const cmp = String(a.date || '').localeCompare(String(b.date || ''));
+            if (cmp !== 0) return cmp;
+            return String(a.id || '').localeCompare(String(b.id || ''));
+        });
+        const latest = sorted[sorted.length - 1];
+        growthData = {
+            weight: latest.weight != null ? String(latest.weight) : '',
+            height: latest.height != null ? String(latest.height) : '',
+            updatedAt: latest.date ? String(latest.date) : ''
+        };
+    }
+
+    function renderGrowthHistory() {
+        if (!growthHistory.length) {
+            els.growthHistoryList.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2 m-0">Belum ada riwayat penimbangan</p>';
+            return;
+        }
+        els.growthHistoryList.innerHTML = [...growthHistory].reverse().map(item => `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-100 text-[11px]">
+                <div class="min-w-0">
+                    <p class="font-semibold text-slate-500 text-[10px] m-0">${escapeHtml(formatShortDate(item.date))} ${item.date.split('-')[0]}</p>
+                    <p class="font-bold text-slate-800 m-0 truncate">${item.weight ? escapeHtml(item.weight) + ' kg' : '--'} &bull; ${item.height ? escapeHtml(item.height) + ' cm' : '--'}</p>
+                </div>
+                <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" data-edit-growth="${escapeHtml(item.id)}" aria-label="Edit riwayat penimbangan" class="p-1.5 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    </button>
+                    <button type="button" data-del-growth="${escapeHtml(item.id)}" aria-label="Hapus riwayat penimbangan" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderSleepList() {
+        const todayStr = getTodayDateStr();
+        const todaySleeps = sleepRecords.filter(r => r.date === todayStr).sort((a, b) => timeToMinutes(b.startTime) - timeToMinutes(a.startTime));
+        const totalMin = todaySleeps.reduce((s, r) => s + Number(r.durationMin || 0), 0);
+        els.homeSleepTotal.textContent = totalMin > 0 ? formatDuration(totalMin) : '0 mnt';
+        els.homeSleepCount.textContent = `${todaySleeps.length} sesi`;
+        els.homeSleepLast.textContent = todaySleeps.length ? todaySleeps[0].endTime : 'Belum ada data';
+        els.sleepTotalToday.textContent = totalMin > 0 ? formatDuration(totalMin) : '0 mnt';
+        els.sleepCountToday.textContent = `${todaySleeps.length} sesi`;
+        if (!todaySleeps.length) {
+            els.sleepHistoryList.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-3 m-0 bg-slate-50 rounded-xl border border-dashed border-slate-200">Belum ada catatan tidur hari ini</p>';
+            return;
+        }
+        els.sleepHistoryList.innerHTML = todaySleeps.map(rec => `
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-extrabold text-indigo-700">${escapeHtml(rec.startTime)} - ${escapeHtml(rec.endTime)}</span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(formatDuration(Number(rec.durationMin || 0)))}</span>
+                    </div>
+                    ${rec.note ? `<p class="text-[11px] text-slate-500 mt-0.5 mb-0 break-words">“${escapeHtml(rec.note)}”</p>` : ''}
+                </div>
+                <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" data-edit-sleep="${escapeHtml(rec.id)}" aria-label="Edit catatan tidur" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    </button>
+                    <button type="button" data-del-sleep="${escapeHtml(rec.id)}" aria-label="Hapus catatan tidur" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderHomeRecentActivities() {
+        const todayStr = getTodayDateStr();
+        const items = [];
+        allRecords.filter(r => r.date === todayStr).forEach(r => {
+            const isDbf = r.type === 'DBF';
+            const dbfStart = r.startTime || r.time || '';
+            const dbfEnd = r.endTime || '';
+            const dur = typeof r.durationMin === 'number' ? r.durationMin : (dbfStart && dbfEnd ? getDbfDurationMinutes(dbfStart, dbfEnd) : 0);
+            items.push({
+                sortMin: timeToMinutes(r.time || dbfStart),
+                time: isDbf && dbfEnd ? dbfEnd : (r.time || '--:--'),
+                icon: '&#x1F37C;',
+                title: isDbf ? `Minum DBF (${dur > 0 ? formatDuration(dur) : 'DBF'})` : `Minum ${r.type || 'ASI'} ${Number(r.amount || 0)} mL`,
+                badgeCls: isDbf ? 'bg-rose-50 text-rose-700 border-rose-100' : 'bg-baby-50 text-baby-700 border-baby-100',
+                note: r.note || ''
+            });
+        });
+        allDiaperRecords.filter(r => r.date === todayStr).forEach(r => {
+            const icon = r.type === 'BAB' ? '&#x1F4A9;' : r.type === 'Pipis + BAB' ? '&#x1F4A7;&#x1F4A9;' : '&#x1F4A7;';
+            items.push({ sortMin: timeToMinutes(r.time), time: r.time || '--:--', icon, title: `Ganti Popok: ${r.type || 'Pipis'}`, badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-100', note: r.note || '' });
+        });
+        sleepRecords.filter(r => r.date === todayStr).forEach(r => {
+            items.push({ sortMin: timeToMinutes(r.endTime || r.startTime), time: r.endTime || r.startTime || '--:--', icon: '&#x1F634;', title: `Tidur ${formatDuration(Number(r.durationMin || 0))}`, badgeCls: 'bg-indigo-50 text-indigo-700 border-indigo-100', note: r.note || '' });
+        });
+        items.sort((a, b) => b.sortMin - a.sortMin);
+        const recent = items.slice(0, 3);
+        if (!recent.length) {
+            els.homeRecentList.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-3 m-0 bg-slate-50 rounded-2xl border border-dashed border-slate-200">Belum ada aktivitas tercatat hari ini</p>';
+            return;
+        }
+        els.homeRecentList.innerHTML = recent.map(it => `
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-slate-50/80 border border-slate-100">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl border ${it.badgeCls} flex items-center justify-center text-sm shrink-0">${it.icon}</span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-slate-800 truncate m-0">${escapeHtml(it.title)}</p>
+                        ${it.note ? `<p class="text-[10px] text-slate-500 truncate m-0">“${escapeHtml(it.note)}”</p>` : ''}
+                    </div>
+                </div>
+                <span class="text-[11px] font-extrabold text-slate-600 bg-white border border-slate-200/80 px-2 py-0.5 rounded-lg shrink-0">${escapeHtml(it.time)}</span>
+            </div>
+        `).join('');
+    }
+
+    function printMonthlyReport() {
+        const [y, m] = selectedMonth.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const monthMilk = allRecords.filter(r => r.date && String(r.date).startsWith(selectedMonth));
+        const monthDiaper = allDiaperRecords.filter(r => r.date && String(r.date).startsWith(selectedMonth));
+        let rowsHtml = '';
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const dm = monthMilk.filter(r => r.date === dateStr);
+            const dd = monthDiaper.filter(r => r.date === dateStr);
+            if (!dm.length && !dd.length) continue;
+            const ml = dm.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const mlCnt = dm.filter(r => r.type !== 'DBF').length;
+            rowsHtml += `<tr><td style="padding:6px 8px;border:1px solid #e2e8f0;">${d} ${BULAN_ID[m - 1]} ${y}</td><td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;">${ml.toLocaleString('id-ID')} mL (${mlCnt}x)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;text-align:center;">${dd.length} kali</td></tr>`;
+        }
+        els.printReportArea.innerHTML = `<div style="font-family:'Plus Jakarta Sans',sans-serif;max-width:720px;margin:0 auto;"><h1 style="font-size:20px;font-weight:800;margin:0 0 4px;">Laporan Bulanan Timi Baby</h1><p style="font-size:12px;color:#475569;margin:0 0 14px;"><strong>${escapeHtml(babyProfile.name)}</strong> &bull; ${formatMonthLabel(selectedMonth)}</p><table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:#f8fafc;"><th style="padding:8px;border:1px solid #e2e8f0;text-align:left;">Tanggal</th><th style="padding:8px;border:1px solid #e2e8f0;text-align:center;">Minum</th><th style="padding:8px;border:1px solid #e2e8f0;text-align:center;">Popok</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="3" style="padding:12px;text-align:center;border:1px solid #e2e8f0;color:#94a3b8;">Belum ada data</td></tr>'}</tbody></table></div>`;
+        window.print();
+    }
+
+    function openDayDetailModal(dateStr) {
+        els.dayDetailTitle.textContent = formatIndoDateFull(dateStr);
+        const dayMilk = allRecords.filter(r => r.date === dateStr).sort((a, b) => timeToMinutes(b.time) - timeToMinutes(a.time));
+        const mlOnly = dayMilk.filter(r => r.type !== 'DBF');
+        const totalMilkMl = mlOnly.reduce((s, r) => s + Number(r.amount || 0), 0);
+        els.dayDetailMilkBadge.textContent = mlOnly.length ? `${mlOnly.length} kali • ${totalMilkMl.toLocaleString('id-ID')} mL` : '0 kali';
+        els.dayDetailMilkList.innerHTML = !dayMilk.length
+            ? '<p class="text-[11px] text-slate-400 text-center py-3 m-0 bg-slate-50 rounded-xl border border-dashed border-slate-200">Tidak ada catatan minum</p>'
+            : dayMilk.map(rec => {
+                const isDbf = rec.type === 'DBF';
+                const dbfStart = rec.startTime || rec.time || '';
+                const dbfEnd = rec.endTime || '';
+                const dbfDur = typeof rec.durationMin === 'number' ? rec.durationMin : (dbfStart && dbfEnd ? getDbfDurationMinutes(dbfStart, dbfEnd) : 0);
+                const valTxt = isDbf ? (dbfDur > 0 ? formatDuration(dbfDur) : 'DBF') : `${Number(rec.amount || 0)} mL`;
+                return `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-2"><div class="min-w-0"><span class="text-xs font-extrabold text-slate-800">${escapeHtml(rec.time || '--:--')}</span> <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-baby-50 text-baby-700">${escapeHtml(rec.type || 'ASI')}</span>${rec.note ? `<p class="text-[11px] text-slate-500 mt-1 mb-0">“${escapeHtml(rec.note)}”</p>` : ''}</div><span class="text-xs font-extrabold text-slate-700">${escapeHtml(valTxt)}</span></div>`;
+            }).join('');
+
+        const dayDiaper = allDiaperRecords.filter(r => r.date === dateStr).sort((a, b) => timeToMinutes(b.time) - timeToMinutes(a.time));
+        els.dayDetailDiaperBadge.textContent = `${dayDiaper.length} kali`;
+        els.dayDetailDiaperList.innerHTML = !dayDiaper.length
+            ? '<p class="text-[11px] text-slate-400 text-center py-3 m-0 bg-slate-50 rounded-xl border border-dashed border-slate-200">Tidak ada catatan ganti popok</p>'
+            : dayDiaper.map(rec => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100"><span class="text-xs font-extrabold text-slate-800">${escapeHtml(rec.time || '--:--')}</span> <span class="text-[11px] font-bold text-emerald-700">${escapeHtml(rec.type || 'Pipis')}</span>${rec.note ? `<p class="text-[11px] text-slate-500 mt-1 mb-0">“${escapeHtml(rec.note)}”</p>` : ''}</div>`).join('');
+
+        els.dayDetailModal.classList.remove('hidden');
+        els.dayDetailModal.classList.add('flex');
+    }
+
+    function closeDayDetailModal() {
+        els.dayDetailModal.classList.add('hidden');
+        els.dayDetailModal.classList.remove('flex');
+    }
+
+    function render() {
+        const todayStr = getTodayDateStr();
+        els.headerBabyName.textContent = babyProfile.name || DEFAULT_BABY_NAME;
+        els.homeFullDate.textContent = formatIndoDateFull(todayStr);
+        els.homeAgeText.textContent = calculateBabyAge(todayStr);
+        renderDateContextBanners();
+
+        const dayRecords = allRecords.filter(r => r.date === selectedDate).sort((a, b) => timeToMinutes(b.time) - timeToMinutes(a.time));
+        const mlDayRecords = dayRecords.filter(r => r.type !== 'DBF');
+        const totalMl = mlDayRecords.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const asiMl = mlDayRecords.filter(r => (r.type || 'ASI') === 'ASI').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const suforMl = mlDayRecords.filter(r => r.type === 'Sufor').reduce((s, r) => s + Number(r.amount || 0), 0);
+        const dayDbfMin = dayRecords.filter(r => r.type === 'DBF').reduce((s, r) => s + (typeof r.durationMin === 'number' ? r.durationMin : (r.startTime && r.endTime ? getDbfDurationMinutes(r.startTime, r.endTime) : 0)), 0);
+
+        els.homeTotalMl.textContent = totalMl.toLocaleString('id-ID');
+        els.summaryTotalMl.textContent = totalMl.toLocaleString('id-ID');
+        els.homeCount.textContent = `${mlDayRecords.length} kali`;
+        els.summaryCount.textContent = `${mlDayRecords.length} kali`;
+        els.summaryAvg.textContent = `${mlDayRecords.length ? Math.round(totalMl / mlDayRecords.length) : 0} mL`;
+        els.summaryTypeSplit.textContent = `${asiMl} / ${suforMl} / ${dayDbfMin} mnt`;
+
+        const todayDbfRecords = allRecords.filter(r => r.date === todayStr && r.type === 'DBF').sort((a, b) => timeToMinutes(b.time || b.startTime) - timeToMinutes(a.time || a.startTime));
+        const totalDbfMin = todayDbfRecords.reduce((s, r) => s + (typeof r.durationMin === 'number' ? r.durationMin : (r.startTime && r.endTime ? getDbfDurationMinutes(r.startTime, r.endTime) : 0)), 0);
+        els.homeDbfCount.textContent = todayDbfRecords.length;
+        els.homeDbfDuration.textContent = totalDbfMin > 0 ? formatDuration(totalDbfMin) : '0 mnt';
+        els.homeDbfLast.textContent = todayDbfRecords.length ? (todayDbfRecords[0].endTime || todayDbfRecords[0].startTime || todayDbfRecords[0].time || '--:--') : 'Belum ada data';
+
+        if (mlDayRecords.length) {
+            els.summaryLastTime.textContent = mlDayRecords[0].time;
+            const ago = timeToMinutes(getCurrentTimeStr()) - timeToMinutes(mlDayRecords[0].time);
+            const agoTxt = selectedDate === todayStr ? (ago > 0 ? `${formatDuration(ago)} lalu` : 'Baru saja') : 'Catatan terakhir';
+            els.homeLastAgo.textContent = agoTxt;
+            els.summaryLastAgo.textContent = agoTxt;
+        } else {
+            els.summaryLastTime.textContent = '--:--';
+            els.homeLastAgo.textContent = 'Belum ada data';
+            els.summaryLastAgo.textContent = 'Belum ada data';
+        }
+
+        const dayDiapers = allDiaperRecords.filter(r => r.date === selectedDate).sort((a, b) => timeToMinutes(b.time) - timeToMinutes(a.time));
+        const dPee = dayDiapers.filter(r => r.type === 'Pipis').length;
+        const dPoop = dayDiapers.filter(r => r.type === 'BAB').length;
+        const dBoth = dayDiapers.filter(r => r.type === 'Pipis + BAB').length;
+        els.homeDiaperTotal.textContent = dayDiapers.length;
+        els.diaperTotalCount.textContent = dayDiapers.length;
+        els.diaperPeeCount.textContent = `${dPee} kali`;
+        els.diaperPoopCount.textContent = `${dPoop} kali`;
+        els.diaperBothCount.textContent = `${dBoth} kali`;
+
+        if (dayDiapers.length) {
+            els.homeDiaperLastTime.textContent = dayDiapers[0].time;
+            els.diaperLastTime.textContent = dayDiapers[0].time;
+            const ago = timeToMinutes(getCurrentTimeStr()) - timeToMinutes(dayDiapers[0].time);
+            const agoTxt = selectedDate === todayStr ? (ago > 0 ? `${formatDuration(ago)} lalu` : 'Baru saja') : 'Catatan terakhir';
+            els.homeDiaperLastAgo.textContent = agoTxt;
+            els.diaperLastAgo.textContent = agoTxt;
+        } else {
+            els.homeDiaperLastTime.textContent = '--:--';
+            els.diaperLastTime.textContent = '--:--';
+            els.homeDiaperLastAgo.textContent = 'Belum ada data';
+            els.diaperLastAgo.textContent = 'Belum ada data';
+        }
+
+        els.homeWeightVal.textContent = growthData.weight ? `${growthData.weight} kg` : '-- kg';
+        els.homeHeightVal.textContent = growthData.height ? `${growthData.height} cm` : '-- cm';
+        els.homeGrowthUpdated.textContent = growthData.updatedAt ? `Update: ${formatShortDate(growthData.updatedAt)} ${growthData.updatedAt.split('-')[0]}` : 'Belum diperbarui';
+
+        const bw = parseFloat(babyProfile.birthWeight), cw = parseFloat(growthData.weight);
+        if (!isNaN(bw) && !isNaN(cw)) {
+            const diff = cw - bw;
+            els.homeWeightDiff.className = `text-[10px] font-bold mt-0.5 mb-0 ${diff >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
+            els.homeWeightDiff.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(2)} kg (lahir ${bw} kg)`;
+        } else {
+            els.homeWeightDiff.textContent = !isNaN(bw) ? `Lahir: ${bw} kg` : 'Isi berat lahir di Setting';
+        }
+        const bl = parseFloat(babyProfile.birthLength), ch = parseFloat(growthData.height);
+        if (!isNaN(bl) && !isNaN(ch)) {
+            const diff = ch - bl;
+            els.homeHeightDiff.className = `text-[10px] font-bold mt-0.5 mb-0 ${diff >= 0 ? 'text-emerald-600' : 'text-rose-500'}`;
+            els.homeHeightDiff.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)} cm (lahir ${bl} cm)`;
+        } else {
+            els.homeHeightDiff.textContent = !isNaN(bl) ? `Lahir: ${bl} cm` : 'Isi panjang lahir di Setting';
+        }
+
+        const days3 = [
+            { label: '2 Hr Lalu', date: shiftDate(todayStr, -2), cur: selectedDate === shiftDate(todayStr, -2) },
+            { label: 'Kemarin', date: shiftDate(todayStr, -1), cur: selectedDate === shiftDate(todayStr, -1) },
+            { label: 'Hari Ini', date: todayStr, cur: selectedDate === todayStr }
+        ];
+        els.milkComparisonGrid.innerHTML = days3.map(day => {
+            const recs = allRecords.filter(r => r.date === day.date);
+            const mlRecs = recs.filter(r => r.type !== 'DBF');
+            const total = mlRecs.reduce((s, r) => s + Number(r.amount || 0), 0);
+            const avg = mlRecs.length ? Math.round(total / mlRecs.length) : 0;
+            const asi = mlRecs.filter(r => (r.type || 'ASI') === 'ASI').reduce((s, r) => s + Number(r.amount || 0), 0);
+            const sufor = mlRecs.filter(r => r.type === 'Sufor').reduce((s, r) => s + Number(r.amount || 0), 0);
+            const dbfMin = recs.filter(r => r.type === 'DBF').reduce((s, r) => s + (typeof r.durationMin === 'number' ? r.durationMin : (r.startTime && r.endTime ? getDbfDurationMinutes(r.startTime, r.endTime) : 0)), 0);
+            return `<button type="button" data-compare-date="${day.date}" class="w-full rounded-2xl border p-2.5 text-center space-y-1.5 transition active:scale-95 cursor-pointer ${day.cur ? 'bg-baby-50 border-baby-300 ring-1 ring-baby-200' : 'bg-slate-50 border-slate-200/80 hover:bg-baby-50/50'}">
+                <div><p class="text-[10px] font-bold uppercase m-0 ${day.cur ? 'text-baby-700' : 'text-slate-500'}">${day.label}</p><p class="text-[10px] text-slate-400 m-0">${formatShortDate(day.date)}</p></div>
+                <div class="h-px bg-slate-200/70"></div>
+                <div class="space-y-1 text-[11px]">
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Total</span><span class="font-extrabold ${day.cur ? 'text-baby-700' : 'text-slate-800'}">${total.toLocaleString('id-ID')} mL</span></div>
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Frekuensi</span><span class="font-bold text-slate-800">${mlRecs.length} kali</span></div>
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Rata-rata</span><span class="font-bold text-slate-800">${avg} mL</span></div>
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">ASI / Sufor / DBF</span><span class="font-bold text-[10px] block">${asi} / ${sufor} / ${dbfMin} mnt</span></div>
+                </div>
+            </button>`;
+        }).join('');
+
+        els.diaperComparisonGrid.innerHTML = days3.map(day => {
+            const recs = allDiaperRecords.filter(r => r.date === day.date);
+            const pee = recs.filter(r => r.type === 'Pipis').length;
+            const poop = recs.filter(r => r.type === 'BAB').length;
+            const both = recs.filter(r => r.type === 'Pipis + BAB').length;
+            return `<button type="button" data-compare-date="${day.date}" class="w-full rounded-2xl border p-2.5 text-center space-y-1.5 transition active:scale-95 cursor-pointer ${day.cur ? 'bg-emerald-50 border-emerald-300 ring-1 ring-emerald-200' : 'bg-slate-50 border-slate-200/80 hover:bg-emerald-50/50'}">
+                <div><p class="text-[10px] font-bold uppercase m-0 ${day.cur ? 'text-emerald-700' : 'text-slate-500'}">${day.label}</p><p class="text-[10px] text-slate-400 m-0">${formatShortDate(day.date)}</p></div>
+                <div class="h-px bg-slate-200/70"></div>
+                <div class="space-y-1 text-[11px]">
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Total</span><span class="font-bold text-slate-800">${recs.length} kali</span></div>
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Pipis / BAB</span><span class="font-bold text-slate-800">${pee} / ${poop}</span></div>
+                    <div><span class="block text-[9px] font-semibold text-slate-400 uppercase">Keduanya</span><span class="font-bold text-[10px] block">${both} kali</span></div>
+                </div>
+            </button>`;
+        }).join('');
+
+        els.historyBadgeCount.textContent = `${dayRecords.length} catatan`;
+        els.emptyState.classList.toggle('hidden', dayRecords.length > 0);
+        els.historyList.innerHTML = '';
+        dayRecords.forEach((rec, i) => {
+            let badge = '<span class="text-[10px] font-medium text-slate-400">Minum pertama</span>';
+            if (i < dayRecords.length - 1) {
+                const diff = timeToMinutes(rec.time) - timeToMinutes(dayRecords[i + 1].time);
+                if (diff >= 0) badge = `<span class="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Jeda ${formatDuration(diff)}</span>`;
+            }
+            const isDbf = rec.type === 'DBF';
+            const dbfStart = rec.startTime || rec.time || '';
+            const dbfEnd = rec.endTime || '';
+            const dbfDur = typeof rec.durationMin === 'number' ? rec.durationMin : (dbfStart && dbfEnd ? getDbfDurationMinutes(dbfStart, dbfEnd) : 0);
+            const primaryValue = isDbf ? (dbfDur > 0 ? formatDuration(dbfDur) : 'DBF') : `${Number(rec.amount || 0)} mL`;
+            const tCls = rec.type === 'Sufor' ? 'bg-amber-50 text-amber-700 border-amber-200' : isDbf ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-baby-50 text-baby-700 border-baby-200';
+            const el = document.createElement('div');
+            el.className = `bg-white rounded-2xl p-3.5 border ${isDbf ? 'border-rose-100' : 'border-baby-100'} shadow-xs flex items-center justify-between gap-3 animate-slide-up`;
+            el.innerHTML = `<div class="flex items-start gap-3 min-w-0">
+                <div class="${isDbf ? 'bg-rose-50 border-rose-100 text-rose-700' : 'bg-baby-50 border-baby-100 text-baby-700'} border rounded-xl px-2.5 py-2 text-center shrink-0 min-w-[60px]">
+                    <p class="text-sm font-extrabold leading-none m-0">${escapeHtml(isDbf ? dbfStart : rec.time)}</p>
+                    <p class="text-[10px] font-semibold mt-1 mb-0 opacity-75">${isDbf && dbfEnd ? escapeHtml(dbfEnd) : 'WIB'}</p>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <span class="text-sm font-bold text-slate-800">${escapeHtml(primaryValue)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${tCls}">${escapeHtml(rec.type || 'ASI')}</span>
+                    </div>
+                    <div class="mt-1">${badge}</div>
+                    ${rec.note ? `<p class="text-xs text-slate-500 mt-1.5 mb-0 break-words">“${escapeHtml(rec.note)}”</p>` : ''}
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-milk="${escapeHtml(rec.id)}" aria-label="Edit catatan minum" class="p-2 rounded-xl text-slate-400 hover:text-baby-600 hover:bg-baby-50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+                <button type="button" data-del-milk="${escapeHtml(rec.id)}" aria-label="Hapus catatan minum" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+            </div>`;
+            els.historyList.appendChild(el);
+        });
+
+        els.diaperHistoryBadgeCount.textContent = `${dayDiapers.length} catatan`;
+        els.diaperEmptyState.classList.toggle('hidden', dayDiapers.length > 0);
+        els.diaperHistoryList.innerHTML = '';
+        dayDiapers.forEach((rec, i) => {
+            let badge = '<span class="text-[10px] font-medium text-slate-400">Ganti pertama</span>';
+            if (i < dayDiapers.length - 1) {
+                const diff = timeToMinutes(rec.time) - timeToMinutes(dayDiapers[i + 1].time);
+                if (diff >= 0) badge = `<span class="inline-flex items-center gap-1 text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Jeda ${formatDuration(diff)}</span>`;
+            }
+            const icon = rec.type === 'BAB' ? '&#x1F4A9;' : rec.type === 'Pipis + BAB' ? '&#x1F4A7;&#x1F4A9;' : '&#x1F4A7;';
+            const el = document.createElement('div');
+            el.className = 'bg-white rounded-2xl p-3.5 border border-emerald-100 shadow-xs flex items-center justify-between gap-3 animate-slide-up';
+            el.innerHTML = `<div class="flex items-start gap-3 min-w-0">
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl px-2.5 py-2 text-center shrink-0 min-w-[60px]">
+                    <p class="text-sm font-extrabold text-emerald-700 leading-none m-0">${escapeHtml(rec.time)}</p>
+                    <p class="text-[10px] font-semibold text-emerald-500 mt-1 mb-0">WIB</p>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-sm font-bold text-slate-800">${icon} ${escapeHtml(rec.type)}</div>
+                    <div class="mt-1">${badge}</div>
+                    ${rec.note ? `<p class="text-xs text-slate-500 mt-1.5 mb-0 break-words">“${escapeHtml(rec.note)}”</p>` : ''}
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-diaper="${escapeHtml(rec.id)}" aria-label="Edit catatan popok" class="p-2 rounded-xl text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+                <button type="button" data-del-diaper="${escapeHtml(rec.id)}" aria-label="Hapus catatan popok" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+            </div>`;
+            els.diaperHistoryList.appendChild(el);
+        });
+
+        if (activeTab === 'history') renderMonthlyHistory();
+        renderSleepList();
+        renderSickList();
+        renderHomeRecentActivities();
+        renderHomeVaccineReminder();
+    }
+
+    // Event Listeners Navigasi Bawah
+    els.tabHomeBtn.addEventListener('click', () => { selectedDate = getTodayDateStr(); switchTab('home'); render(); });
+    els.tabMilkBtn.addEventListener('click', () => switchTab('milk'));
+    els.tabDiaperBtn.addEventListener('click', () => switchTab('diaper'));
+    els.tabHistoryBtn.addEventListener('click', () => switchTab('history'));
+    els.tabSettingBtn.addEventListener('click', () => openSettingsPanel());
+
+    // Reset tanggal ke Hari Ini dari banner
+    function handleBannerReset(e) {
+        const btn = e.target.closest('[data-reset-today]');
+        if (!btn) return;
+        selectedDate = getTodayDateStr();
+        els.editingId.value = '';
+        els.diaperEditingId.value = '';
+        els.cancelEditBtn.classList.add('hidden');
+        els.cancelDiaperEditBtn.classList.add('hidden');
+        render();
+        showToast('Kembali ke tanggal hari ini');
+    }
+    if (els.milkDateBanner) els.milkDateBanner.addEventListener('click', handleBannerReset);
+    if (els.diaperDateBanner) els.diaperDateBanner.addEventListener('click', handleBannerReset);
+
+    // Event Listeners Kartu Interaktif Home
+    function bindCardAction(el, fn) {
+        if (!el) return;
+        el.addEventListener('click', fn);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+    }
+    bindCardAction(els.homeCardMilk, () => { setMilkType('ASI'); switchTab('milk'); });
+    bindCardAction(els.homeCardDbf, () => { setMilkType('DBF'); switchTab('milk'); });
+    bindCardAction(els.homeCardDiaper, () => switchTab('diaper'));
+    bindCardAction(els.homeCardSleep, () => { switchTab('history'); setHistorySubTab('sleep'); });
+
+    els.milkComparisonGrid.addEventListener('click', (e) => { const c = e.target.closest('[data-compare-date]'); if (c) { selectedDate = c.dataset.compareDate; render(); } });
+    els.diaperComparisonGrid.addEventListener('click', (e) => { const c = e.target.closest('[data-compare-date]'); if (c) { selectedDate = c.dataset.compareDate; render(); } });
+    els.monthlyHistoryList.addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-view-date]');
+        if (viewBtn) {
+            openDayDetailModal(viewBtn.dataset.viewDate);
+            return;
+        }
+        const editBtn = e.target.closest('[data-edit-date]');
+        if (editBtn) {
+            const targetDate = editBtn.dataset.editDate;
+            selectedDate = targetDate;
+            switchTab('milk');
+            render();
+            showToast(`Tanggal aktif diubah ke ${formatShortDate(targetDate)} ${targetDate.split('-')[0]} untuk diedit`);
+        }
+    });
+    els.closeDayDetailModalBtn.addEventListener('click', closeDayDetailModal);
+    els.closeDayDetailBottomBtn.addEventListener('click', closeDayDetailModal);
+    els.dayDetailModal.addEventListener('click', (e) => { if (e.target === els.dayDetailModal) closeDayDetailModal(); });
+    els.nextMonthBtn.addEventListener('click', () => { selectedMonth = shiftMonth(selectedMonth, 1); renderMonthlyHistory(); });
+    els.prevMonthBtn.addEventListener('click', () => { selectedMonth = shiftMonth(selectedMonth, -1); renderMonthlyHistory(); });
+
+    els.historySubSleepBtn.addEventListener('click', () => setHistorySubTab('sleep'));
+    els.historySubVaccineBtn.addEventListener('click', () => setHistorySubTab('vaccine'));
+    els.historySubNotesBtn.addEventListener('click', () => setHistorySubTab('notes'));
+    els.historySubSummaryBtn.addEventListener('click', () => setHistorySubTab('summary'));
+
+    // Event Listeners Riwayat Sakit (Sub-Tab Catatan)
+    els.sickForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = els.sickDateInput.value || getTodayDateStr();
+        const temp = els.sickTempInput.value.trim();
+        const symptom = els.sickSymptomInput.value.trim();
+        const medicine = els.sickMedicineInput.value.trim();
+        const note = els.sickNoteInput.value.trim();
+        if (!symptom) return;
+        const editingId = els.sickEditingId.value;
+        if (editingId) {
+            const idx = sickRecords.findIndex(r => r.id === editingId);
+            if (idx !== -1) sickRecords[idx] = { ...sickRecords[idx], date, temp, symptom, medicine, note };
+            showToast('Riwayat sakit diperbarui');
+        } else {
+            sickRecords.push({ id: 'sk_' + Date.now(), date, temp, symptom, medicine, note, createdAt: Date.now() });
+            showToast('Riwayat sakit tersimpan');
+        }
+        saveRecords(SICK_STORAGE_KEY, sickRecords);
+        resetSickFormState();
+        renderSickList();
+    });
+    els.cancelSickEditBtn.addEventListener('click', resetSickFormState);
+    els.sickHistoryList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-sick]');
+        if (editBtn) {
+            const rec = sickRecords.find(r => r.id === editBtn.dataset.editSick);
+            if (!rec) return;
+            els.sickEditingId.value = rec.id;
+            els.sickDateInput.value = rec.date || getTodayDateStr();
+            els.sickTempInput.value = rec.temp != null ? String(rec.temp) : '';
+            els.sickSymptomInput.value = rec.symptom || '';
+            els.sickMedicineInput.value = rec.medicine || '';
+            els.sickNoteInput.value = rec.note || '';
+            els.sickSubmitBtn.textContent = 'Update Riwayat Sakit';
+            els.cancelSickEditBtn.classList.remove('hidden');
+            els.sickSymptomInput.focus();
+            return;
+        }
+        const delBtn = e.target.closest('[data-del-sick]');
+        if (delBtn) {
+            const targetId = delBtn.dataset.delSick;
+            openConfirmModal(
+                'Hapus Riwayat Sakit?',
+                'Catatan riwayat sakit ini akan dihapus permanen.',
+                () => {
+                    sickRecords = sickRecords.filter(r => r.id !== targetId);
+                    saveRecords(SICK_STORAGE_KEY, sickRecords);
+                    if (els.sickEditingId.value === targetId) resetSickFormState();
+                    renderSickList();
+                    showToast('Riwayat sakit dihapus');
+                }
+            );
+        }
+    });
+
+    els.sleepTimerBtn.addEventListener('click', () => {
+        if (!sleepTimerStartedAt) {
+            sleepTimerStartedAt = Date.now();
+            sleepTimerStartTimeStr = getCurrentTimeStr();
+            els.sleepStartInput.value = sleepTimerStartTimeStr;
+            els.sleepTimerBtn.textContent = 'Bangun (Stop)';
+            els.sleepTimerBtn.className = 'py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition active:scale-95';
+            showToast(`Timer tidur dimulai (${sleepTimerStartTimeStr})`);
+        } else {
+            const endStr = getCurrentTimeStr();
+            els.sleepStartInput.value = sleepTimerStartTimeStr || endStr;
+            els.sleepEndInput.value = endStr;
+            sleepTimerStartedAt = null;
+            els.sleepTimerBtn.textContent = 'Mulai Timer';
+            els.sleepTimerBtn.className = 'py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200/80 font-bold text-xs transition active:scale-95';
+            showToast('Jam bangun terisi, klik Simpan Tidur');
+        }
+    });
+    els.sleepForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const startTime = els.sleepStartInput.value || getCurrentTimeStr();
+        const endTime = els.sleepEndInput.value || startTime;
+        const durationMin = getDbfDurationMinutes(startTime, endTime);
+        const note = els.sleepNoteInput.value.trim();
+        const editingId = els.sleepEditingId.value;
+        if (editingId) {
+            const idx = sleepRecords.findIndex(r => r.id === editingId);
+            if (idx !== -1) sleepRecords[idx] = { ...sleepRecords[idx], startTime, endTime, durationMin, note };
+            els.sleepEditingId.value = '';
+            els.sleepSubmitBtn.textContent = 'Simpan Tidur';
+            els.cancelSleepEditBtn.classList.add('hidden');
+            showToast('Catatan tidur diperbarui');
+        } else {
+            sleepRecords.push({ id: 's_' + Date.now(), date: getTodayDateStr(), startTime, endTime, durationMin, note });
+            showToast('Catatan tidur tersimpan');
+        }
+        saveRecords(SLEEP_STORAGE_KEY, sleepRecords);
+        els.sleepNoteInput.value = '';
+        renderSleepList();
+        renderHomeRecentActivities();
+    });
+    els.cancelSleepEditBtn.addEventListener('click', () => {
+        els.sleepEditingId.value = '';
+        els.sleepNoteInput.value = '';
+        els.sleepSubmitBtn.textContent = 'Simpan Tidur';
+        els.cancelSleepEditBtn.classList.add('hidden');
+    });
+    els.sleepHistoryList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-sleep]');
+        if (editBtn) {
+            const rec = sleepRecords.find(r => r.id === editBtn.dataset.editSleep);
+            if (!rec) return;
+            els.sleepEditingId.value = rec.id;
+            els.sleepStartInput.value = rec.startTime || getCurrentTimeStr();
+            els.sleepEndInput.value = rec.endTime || getCurrentTimeStr();
+            els.sleepNoteInput.value = rec.note || '';
+            els.sleepSubmitBtn.textContent = 'Update Tidur';
+            els.cancelSleepEditBtn.classList.remove('hidden');
+            return;
+        }
+        const delBtn = e.target.closest('[data-del-sleep]');
+        if (!delBtn) return;
+        sleepRecords = sleepRecords.filter(r => r.id !== delBtn.dataset.delSleep);
+        saveRecords(SLEEP_STORAGE_KEY, sleepRecords);
+        renderSleepList();
+        renderHomeRecentActivities();
+        showToast('Catatan tidur dihapus');
+    });
+    els.vaccineList.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-vaccine-id]');
+        if (!cb) return;
+        vaccineStatus[cb.dataset.vaccineId] = cb.checked;
+        saveVaccineStatus();
+        renderVaccineList();
+        showToast(cb.checked ? 'Imunisasi ditandai selesai' : 'Status imunisasi dibatalkan');
+    });
+
+    els.openGrowthModalBtn.addEventListener('click', () => {
+        resetGrowthFormState();
+        renderGrowthHistory();
+        els.growthModal.classList.remove('hidden');
+        els.growthModal.classList.add('flex');
+    });
+    els.closeGrowthModalBtn.addEventListener('click', () => {
+        resetGrowthFormState();
+        els.growthModal.classList.add('hidden');
+        els.growthModal.classList.remove('flex');
+    });
+    els.cancelGrowthEditBtn.addEventListener('click', () => {
+        resetGrowthFormState();
+    });
+    els.growthHistoryList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-growth]');
+        if (editBtn) {
+            const rec = growthHistory.find(r => r.id === editBtn.dataset.editGrowth);
+            if (!rec) return;
+            els.growthEditingId.value = rec.id;
+            els.growthWeightInput.value = rec.weight || '';
+            els.growthHeightInput.value = rec.height || '';
+            els.growthSubmitBtn.textContent = 'Update Data';
+            els.cancelGrowthEditBtn.classList.remove('hidden');
+            els.growthWeightInput.focus();
+            return;
+        }
+        const delBtn = e.target.closest('[data-del-growth]');
+        if (delBtn) {
+            const targetId = delBtn.dataset.delGrowth;
+            openConfirmModal(
+                'Hapus Riwayat?',
+                'Riwayat penimbangan ini akan dihapus permanen.',
+                () => {
+                    growthHistory = growthHistory.filter(r => r.id !== targetId);
+                    saveRecords(GROWTH_HISTORY_KEY, growthHistory, true);
+                    syncLatestGrowthFromHistory();
+                    saveGrowth(true);
+                    pushToSheets(true);
+                    if (els.growthEditingId.value === targetId) resetGrowthFormState();
+                    renderGrowthHistory();
+                    render();
+                    showToast('Riwayat penimbangan dihapus');
+                }
+            );
+        }
+    });
+    els.growthForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editingId = els.growthEditingId.value;
+        const today = getTodayDateStr();
+        const weight = els.growthWeightInput.value.trim();
+        const height = els.growthHeightInput.value.trim();
+
+        if (editingId) {
+            const idx = growthHistory.findIndex(r => r.id === editingId);
+            if (idx !== -1) {
+                growthHistory[idx] = { ...growthHistory[idx], weight, height };
+                saveRecords(GROWTH_HISTORY_KEY, growthHistory, true);
+                syncLatestGrowthFromHistory();
+                saveGrowth(true);
+                pushToSheets(true);
+                showToast('Riwayat penimbangan diperbarui');
+            }
+            resetGrowthFormState();
+            renderGrowthHistory();
+            render();
+            return;
+        }
+
+        growthData = { weight, height, updatedAt: today };
+        if (weight || height) {
+            growthHistory.push({ id: 'g_' + Date.now(), date: today, weight, height });
+            saveRecords(GROWTH_HISTORY_KEY, growthHistory, true);
+        }
+        saveGrowth();
+        resetGrowthFormState();
+        renderGrowthHistory();
+        render();
+        els.growthModal.classList.add('hidden');
+        els.growthModal.classList.remove('flex');
+        showToast('Data tumbuh kembang diperbarui');
+    });
+
+    els.dbfTimerToggleBtn.addEventListener('click', () => {
+        if (!dbfTimerStartedAt) {
+            dbfTimerStartedAt = Date.now();
+            dbfTimerStartTimeStr = getCurrentTimeStr();
+            els.dbfStartInput.value = dbfTimerStartTimeStr;
+            els.dbfTimerToggleBtn.textContent = 'Stop Timer';
+            els.dbfTimerToggleBtn.className = 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-xs transition active:scale-95 shrink-0';
+            els.dbfTimerDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0';
+            dbfTimerInterval = setInterval(() => {
+                const sec = Math.floor((Date.now() - dbfTimerStartedAt) / 1000);
+                els.dbfTimerDisplay.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+            }, 1000);
+        } else {
+            clearInterval(dbfTimerInterval);
+            dbfTimerInterval = null;
+            dbfTimerStartedAt = null;
+            const endTimeStr = getCurrentTimeStr();
+            els.dbfStartInput.value = dbfTimerStartTimeStr || endTimeStr;
+            els.timeInput.value = endTimeStr;
+            els.dbfTimerToggleBtn.textContent = 'Mulai Timer';
+            els.dbfTimerToggleBtn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition active:scale-95 shrink-0';
+            els.dbfTimerDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0';
+            showToast('Timer selesai, jam terisi otomatis');
+        }
+    });
+
+    els.quickMlBtns.forEach(btn => btn.addEventListener('click', () => { els.amountInput.value = btn.dataset.ml; }));
+    els.milkTypeBtns.forEach(btn => btn.addEventListener('click', () => setMilkType(btn.dataset.type)));
+    els.diaperTypeBtns.forEach(btn => btn.addEventListener('click', () => setDiaperType(btn.dataset.diaperType)));
+    els.cancelEditBtn.addEventListener('click', () => { els.editingId.value = ''; els.amountInput.value = ''; els.noteInput.value = ''; setMilkType('ASI'); els.cancelEditBtn.classList.add('hidden'); renderDateContextBanners(); });
+    els.cancelDiaperEditBtn.addEventListener('click', () => { els.diaperEditingId.value = ''; els.diaperNoteInput.value = ''; els.cancelDiaperEditBtn.classList.add('hidden'); renderDateContextBanners(); });
+
+    els.milkForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = els.milkTypeInput.value;
+        const id = els.editingId.value;
+        let payload;
+        if (type === 'DBF') {
+            const startTime = els.dbfStartInput.value || getCurrentTimeStr();
+            const endTime = els.timeInput.value || startTime;
+            payload = { date: selectedDate, time: startTime, startTime, endTime, durationMin: getDbfDurationMinutes(startTime, endTime), amount: 0, type: 'DBF', note: els.noteInput.value.trim() };
+        } else {
+            const amount = parseInt(els.amountInput.value, 10);
+            if (!amount || amount <= 0) return;
+            payload = { date: selectedDate, time: els.timeInput.value || getCurrentTimeStr(), amount, type, note: els.noteInput.value.trim() };
+        }
+        if (id) {
+            const idx = allRecords.findIndex(r => r.id === id);
+            if (idx !== -1) allRecords[idx] = { ...allRecords[idx], ...payload };
+            els.editingId.value = '';
+            els.cancelEditBtn.classList.add('hidden');
+        } else {
+            allRecords.push({ id: 'r_' + Date.now(), ...payload, createdAt: Date.now() });
+        }
+        saveRecords(STORAGE_KEY, allRecords);
+        els.amountInput.value = '';
+        els.noteInput.value = '';
+        els.timeInput.value = getCurrentTimeStr();
+        render();
+        showToast('Catatan minum tersimpan');
+    });
+
+    els.diaperForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = els.diaperEditingId.value;
+        const payload = { date: selectedDate, time: els.diaperTimeInput.value || getCurrentTimeStr(), type: els.diaperTypeInput.value, note: els.diaperNoteInput.value.trim() };
+        if (id) {
+            const idx = allDiaperRecords.findIndex(r => r.id === id);
+            if (idx !== -1) allDiaperRecords[idx] = { ...allDiaperRecords[idx], ...payload };
+            els.diaperEditingId.value = '';
+            els.cancelDiaperEditBtn.classList.add('hidden');
+        } else {
+            allDiaperRecords.push({ id: 'd_' + Date.now(), ...payload, createdAt: Date.now() });
+        }
+        saveRecords(DIAPER_STORAGE_KEY, allDiaperRecords);
+        els.diaperNoteInput.value = '';
+        render();
+        showToast('Catatan popok tersimpan');
+    });
+
+    els.historyList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-milk]');
+        if (editBtn) {
+            const rec = allRecords.find(r => r.id === editBtn.dataset.editMilk);
+            if (!rec) return;
+            if (rec.date) selectedDate = rec.date;
+            els.editingId.value = rec.id;
+            els.noteInput.value = rec.note || '';
+            setMilkType(rec.type || 'ASI');
+            if (rec.type === 'DBF') { els.dbfStartInput.value = rec.startTime || rec.time || getCurrentTimeStr(); els.timeInput.value = rec.endTime || rec.time || getCurrentTimeStr(); }
+            else { els.amountInput.value = rec.amount; els.timeInput.value = rec.time; }
+            els.cancelEditBtn.classList.remove('hidden');
+            renderDateContextBanners();
+            els.formSection.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        const delBtn = e.target.closest('[data-del-milk]');
+        if (delBtn) {
+            pendingDeleteKind = 'milk'; pendingDeleteId = delBtn.dataset.delMilk;
+            els.deleteModalDesc.textContent = 'Catatan minum ini akan dihapus permanen.';
+            els.deleteModal.classList.remove('hidden'); els.deleteModal.classList.add('flex');
+        }
+    });
+    els.diaperHistoryList.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-diaper]');
+        if (editBtn) {
+            const rec = allDiaperRecords.find(r => r.id === editBtn.dataset.editDiaper);
+            if (!rec) return;
+            if (rec.date) selectedDate = rec.date;
+            els.diaperEditingId.value = rec.id; els.diaperTimeInput.value = rec.time; els.diaperNoteInput.value = rec.note || '';
+            setDiaperType(rec.type || 'Pipis'); els.cancelDiaperEditBtn.classList.remove('hidden'); renderDateContextBanners(); els.diaperFormSection.scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+        const delBtn = e.target.closest('[data-del-diaper]');
+        if (delBtn) {
+            pendingDeleteKind = 'diaper'; pendingDeleteId = delBtn.dataset.delDiaper;
+            els.deleteModalDesc.textContent = 'Catatan ganti popok ini akan dihapus permanen.';
+            els.deleteModal.classList.remove('hidden'); els.deleteModal.classList.add('flex');
+        }
+    });
+    els.cancelDeleteBtn.addEventListener('click', closeConfirmModal);
+    els.confirmDeleteBtn.addEventListener('click', () => {
+        if (!pendingDeleteId) return;
+        if (pendingDeleteId === '__CUSTOM_CONFIRM__' && typeof pendingDeleteKind === 'function') { const cb = pendingDeleteKind; closeConfirmModal(); cb(); return; }
+        if (pendingDeleteKind === 'diaper') { allDiaperRecords = allDiaperRecords.filter(r => r.id !== pendingDeleteId); saveRecords(DIAPER_STORAGE_KEY, allDiaperRecords); }
+        else { allRecords = allRecords.filter(r => r.id !== pendingDeleteId); saveRecords(STORAGE_KEY, allRecords); }
+        closeConfirmModal(); render(); showToast('Catatan dihapus');
+    });
+
+    els.profileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        babyProfile = { name: els.profileNameInput.value.trim() || DEFAULT_BABY_NAME, birthdate: els.profileBirthdateInput.value || DEFAULT_BABY_BIRTHDATE, birthWeight: els.profileBirthWeightInput.value.trim(), birthLength: els.profileBirthLengthInput.value.trim() };
+        saveProfile(); render(); showToast('Profil bayi berhasil disimpan');
+    });
+    els.sheetsUrlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const normalized = normalizeSheetsUrl(els.sheetsUrlInput.value);
+        els.sheetsUrlInput.value = normalized;
+        if (normalized && normalized.includes('/dev')) {
+            setSyncBadge('error', 'URL /dev');
+            showToast('Gunakan URL deployment yang berakhiran /exec, bukan /dev');
+            return;
+        }
+        sheetsUrl = normalized;
+        localStorage.setItem(SHEETS_URL_KEY, sheetsUrl);
+        setPendingSync(false);
+        if (sheetsUrl) pullFromSheets(false); else setSyncBadge('offline', 'Lokal');
+    });
+    els.pullSheetsBtn.addEventListener('click', () => pullFromSheets(false));
+    els.pushSheetsBtn.addEventListener('click', () => pushToSheets(false));
+    els.syncStatusBadge.addEventListener('click', () => sheetsUrl ? pullFromSheets(false) : openSettingsPanel());
+
+    els.backupDataBtn.addEventListener('click', () => {
+        const payload = { app: `Timi Baby - ${babyProfile.name}`, exportedAt: new Date().toISOString(), babyProfile, growthData, growthHistory, vaccineStatus, sleepRecords, sickRecords, catatanSakit: sickRecords, milkRecords: allRecords, diaperRecords: allDiaperRecords };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `backup-timi-baby-${getTodayDateStr()}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+    els.restoreFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            try {
+                const p = JSON.parse(ev.target.result);
+                const check = validateRestorePayload(p);
+                if (!check.ok) { showToast('Restore dibatalkan: ' + check.error); e.target.value = ''; return; }
+                pendingRestorePayload = p;
+                openConfirmModal('Restore Data Backup?', 'Data aktif akan ditimpa oleh isi file backup.', () => {
+                    const data = pendingRestorePayload; if (!data) return;
+                    if (isPlainObject(data.babyProfile)) { babyProfile = { ...babyProfile, ...data.babyProfile }; saveProfile(true); }
+                    if (isPlainObject(data.growthData)) { growthData = { ...growthData, ...data.growthData }; saveGrowth(true); }
+                    if (Array.isArray(data.growthHistory)) { growthHistory = data.growthHistory; saveRecords(GROWTH_HISTORY_KEY, growthHistory, true); }
+                    if (isPlainObject(data.vaccineStatus)) { vaccineStatus = data.vaccineStatus; saveVaccineStatus(true); }
+                    if (Array.isArray(data.sleepRecords)) { sleepRecords = data.sleepRecords; saveRecords(SLEEP_STORAGE_KEY, sleepRecords, true); }
+                    const incomingSick = Array.isArray(data.sickRecords) ? data.sickRecords : (Array.isArray(data.catatanSakit) ? data.catatanSakit : null);
+                    if (incomingSick) { sickRecords = incomingSick; saveRecords(SICK_STORAGE_KEY, sickRecords, true); }
+                    if (Array.isArray(data.milkRecords)) { allRecords = data.milkRecords; saveRecords(STORAGE_KEY, allRecords, true); }
+                    if (Array.isArray(data.diaperRecords)) { allDiaperRecords = data.diaperRecords; saveRecords(DIAPER_STORAGE_KEY, allDiaperRecords, true); }
+                    setPendingSync(true); pushToSheets(true); render(); showToast('Restore data berhasil');
+                });
+            } catch (err) { showToast('Gagal membaca file backup'); }
+            e.target.value = '';
+        };
+        reader.readAsText(file);
+    });
+
+    els.resetLocalDataBtn.addEventListener('click', () => {
+        openConfirmModal(
+            'Reset Data Lokal & Online?',
+            'Semua catatan minum, popok, tidur, imunisasi, riwayat sakit, dan profil di perangkat akan dihapus.',
+            () => {
+                openConfirmModal(
+                    'Konfirmasi Terakhir',
+                    'Tindakan ini tidak dapat dibatalkan. Yakin ingin mengosongkan data lokal dan online?',
+                    async () => {
+                        [STORAGE_KEY, DIAPER_STORAGE_KEY, PROFILE_STORAGE_KEY, GROWTH_STORAGE_KEY, GROWTH_HISTORY_KEY, VACCINE_STORAGE_KEY, SLEEP_STORAGE_KEY, SICK_STORAGE_KEY, PENDING_SYNC_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                        if (sheetsUrl) { try { localStorage.setItem(SHEETS_URL_KEY, sheetsUrl); } catch (e) {} }
+                        const emptyProfile = { name: DEFAULT_BABY_NAME, birthdate: DEFAULT_BABY_BIRTHDATE, birthWeight: '', birthLength: '' };
+                        const emptyGrowth = { weight: '', height: '', updatedAt: '' };
+                        babyProfile = { ...emptyProfile }; growthData = { ...emptyGrowth }; growthHistory = []; vaccineStatus = {}; sleepRecords = []; sickRecords = []; allRecords = []; allDiaperRecords = [];
+                        openSettingsPanel(); render();
+                        if (!sheetsUrl) { setSyncBadge('offline', 'Lokal'); showToast('Data Lokal Telah diReset'); return; }
+                        setSyncBadge('syncing', 'Reset...');
+                        try {
+                            const res = await fetch(sheetsUrl, {
+                                method: 'POST',
+                                redirect: 'follow',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({ action: 'reset', babyProfile: emptyProfile, growthData: emptyGrowth, growthHistory: [], vaccineStatus: {}, sleepRecords: [], sickRecords: [], catatanSakit: [], milkRecords: [], diaperRecords: [] })
+                            });
+                            if (!res.ok) throw new Error('HTTP ' + res.status);
+                            const text = await res.text();
+                            const data = parseAppsScriptResponse(text);
+                            if (!data || data.status !== 'ok') throw new Error(data && data.message ? data.message : 'Respons tidak valid');
+                            setPendingSync(false); setSyncBadge('ok', 'Online'); showToast('Data Lokal & Online Berhasil diReset');
+                        } catch (err) {
+                            setPendingSync(true); setSyncBadge('Error', 'Pending'); showToast('Data Lokal diReset, Reset Online Gagal: ' + err.message);
+                        }
+                    }
+                );
+            }
+        );
+    });
+
+    window.addEventListener('online', () => { if (sheetsUrl && hasPendingSync()) { showToast('Koneksi kembali, mengirim antrean...'); flushPendingSync(true); } });
+
+    let autoSyncTimer = null;
+    async function runAutoSyncTick() {
+        if (!sheetsUrl || isSyncingQueue) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        if (document.hidden) return;
+        if (hasPendingSync()) {
+            await flushPendingSync(true);
+        } else {
+            await pullFromSheets(true);
+        }
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) runAutoSyncTick();
+    });
+    window.addEventListener('focus', () => {
+        runAutoSyncTick();
+    });
+
+    const fy = $('tbFooterYear'); if (fy) fy.textContent = new Date().getFullYear();
+    els.timeInput.value = getCurrentTimeStr();
+    if (els.dbfStartInput) els.dbfStartInput.value = getCurrentTimeStr();
+    els.diaperTimeInput.value = getCurrentTimeStr();
+    els.sleepStartInput.value = getCurrentTimeStr();
+    els.sleepEndInput.value = getCurrentTimeStr();
+    if (els.sickDateInput) els.sickDateInput.value = getTodayDateStr();
+    setHistorySubTab('sleep');
+    switchTab('home');
+    render();
+    if (sheetsUrl) {
+        pullFromSheets(true).then(() => {
+            if (hasPendingSync()) flushPendingSync(true);
+        });
+    } else setSyncBadge('offline', 'Lokal');
+    autoSyncTimer = setInterval(runAutoSyncTick, 25000);
+})();
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+}
+</script>
+</body>
+</html>
